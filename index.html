@@ -664,6 +664,114 @@ select.control{font-family:var(--texto);cursor:pointer}
   .opciones.tres,.opciones.seis{grid-template-columns:1fr}
   .encabezado-seccion h2{font-size:27px}
 }
+
+/* ==================================================================
+   TERCER CORTE — gradientes, perpetuidades y amortización
+   Mismo sistema visual: solo se agrega un color para el corte.
+   ================================================================== */
+:root{
+  --c3:#1D5C7A;
+  --c3-tenue:#E6F0F5;
+  --c3-borde:#B4D0DE;
+}
+.menu{gap:1px}
+.menu button{padding:8px 9px;font-size:14px}
+.tarjeta-rapida.c3 .formula{color:var(--c3);font-size:13.5px}
+.etiqueta-corte.c3{color:var(--c3);background:var(--c3-tenue);border-color:var(--c3-borde)}
+.cab-leccion.gradientes{background:linear-gradient(135deg,#17485F,#1D5C7A)}
+.cab-leccion.perpetuidades{background:linear-gradient(135deg,#3B2F6B,#5B4A9C)}
+.cab-leccion.amortizacion{background:linear-gradient(135deg,#5C2A1A,#8E3B1F)}
+.resultado-principal.c3{background:linear-gradient(135deg,#17485F,#1D5C7A)}
+.conexion.c3{border-left-color:var(--c3)}
+.conexion.c3>b{color:var(--c3)}
+
+/* Pares de cifras dentro del resultado principal */
+.doble-cifra{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.doble-cifra .rotulo{margin-bottom:4px}
+.doble-cifra .cifra-grande{font-size:clamp(26px,4vw,38px)}
+
+/* Listas de extras (pagos únicos, adicionales, abonos) */
+.fila-extra{
+  display:grid;grid-template-columns:30px 1.3fr 1fr 1fr 36px;gap:9px;align-items:end;
+  padding:11px;border:1px solid var(--borde);border-radius:10px;background:var(--papel);margin-bottom:9px;
+}
+.fila-extra.tres{grid-template-columns:30px 1.4fr 1fr 36px}
+.fila-extra .flujo-num{margin-bottom:9px}
+.fila-extra .campo label{font-size:12px}
+.fila-extra .control{padding:9px 10px;font-size:14px}
+.fila-extra .quitar{height:38px;width:34px}
+.titulo-extra{font-family:var(--texto);font-size:15px;font-weight:700;margin-bottom:4px}
+
+/* Interruptores de eventos del crédito */
+.evento{
+  border:1.5px solid var(--borde);border-radius:13px;background:var(--papel);padding:16px 18px;margin-bottom:12px;
+}
+.evento.activo{border-color:var(--c3);box-shadow:0 0 0 3px var(--c3-tenue)}
+.evento.inactivo{opacity:.6}
+.evento-cab{display:flex;align-items:center;gap:12px;cursor:pointer}
+.evento-cab input{width:18px;height:18px;accent-color:var(--c3);flex:none}
+.evento-cab b{font-size:15.5px}
+.evento-cab small{display:block;color:var(--tinta-2);font-size:13px;font-weight:400}
+.evento-cuerpo{margin-top:14px;padding-top:14px;border-top:1px solid var(--borde)}
+.no-aplica{font-size:12px;font-weight:700;color:var(--tinta-3);background:var(--fondo-2);border-radius:20px;
+  padding:2px 9px;margin-left:auto;white-space:nowrap}
+
+/* Tabla de amortización */
+.tabla-amort-caja{max-height:560px;overflow:auto;border:1px solid var(--borde);border-radius:12px;background:var(--papel)}
+.tabla-amort{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:720px}
+.tabla-amort th{position:sticky;top:0;background:var(--fondo-2);text-align:right;padding:10px 12px;font-size:11.5px;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-2);border-bottom:1px solid var(--borde-fuerte);z-index:1}
+.tabla-amort th:first-child,.tabla-amort td:first-child{text-align:left}
+.tabla-amort td{padding:7px 12px;text-align:right;font-family:var(--cifra);border-bottom:1px solid var(--borde);
+  white-space:nowrap}
+.tabla-amort tr.gracia td{background:#FBF7EC}
+.tabla-amort tr.nueva td{background:#F1F6F9}
+.tabla-amort tr.con-abono td{background:var(--inversion-tenue)}
+.tabla-amort tr.cero td{color:var(--tinta-3)}
+.tabla-amort tr.total td{font-weight:700;border-top:2px solid var(--tinta);background:var(--papel);position:sticky;bottom:0}
+.marca-ev{display:inline-block;font-family:var(--texto);font-size:10px;font-weight:700;letter-spacing:.04em;
+  border-radius:20px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.marca-ev.g{background:var(--oro-tenue);color:var(--alerta);border:1px solid #EBD9A8}
+.marca-ev.a{background:var(--inversion-tenue);color:var(--inversion);border:1px solid var(--inversion-borde)}
+.marca-ev.c{background:var(--c3-tenue);color:var(--c3);border:1px solid var(--c3-borde)}
+.marca-ev.r{background:var(--fondo-2);color:var(--tinta-2);border:1px solid var(--borde)}
+
+.validacion{display:flex;gap:12px;align-items:center;border-radius:12px;padding:14px 18px;margin:0 0 18px;font-size:15px}
+.validacion.ok{background:var(--inversion-tenue);border:1px solid var(--inversion-borde);color:#07463D}
+.validacion.mal{background:var(--credito-tenue);border:1px solid var(--credito-borde);color:#7C2415}
+.validacion .chulo{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;
+  font-weight:700;color:#fff;background:var(--inversion)}
+.validacion.mal .chulo{background:var(--credito)}
+
+/* Comparativa de sistemas */
+.comparativa{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.comparativa .mini.activa{border-color:var(--c3);box-shadow:var(--sombra)}
+.comparativa .mini h5{font-family:var(--texto);font-size:14.5px;margin:0 0 10px}
+.comparativa dl{margin:0;display:grid;gap:8px}
+.comparativa dt{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--tinta-3);font-weight:700}
+.comparativa dd{margin:0;font-family:var(--cifra);font-size:14.5px;font-weight:600}
+.comparativa .mejor{color:var(--inversion)}
+.comparativa .peor{color:var(--credito)}
+
+.lista-eventos{list-style:none;padding:0;margin:0}
+.lista-eventos li{padding:11px 0;border-top:1px solid var(--borde);font-size:14.5px;color:var(--tinta-2)}
+.lista-eventos li:first-child{border-top:0}
+.lista-eventos .cuenta{display:block;font-family:var(--cifra);font-size:13.5px;color:var(--tinta);margin-top:3px;
+  overflow-x:auto;white-space:nowrap}
+
+.convergencia td{font-family:var(--cifra)}
+.barra-conv{height:10px;border-radius:5px;background:var(--c3);display:block}
+.barra-conv-fondo{background:var(--fondo-2);border-radius:5px;width:100%;min-width:120px}
+
+@media (max-width:860px){
+  .comparativa,.doble-cifra{grid-template-columns:1fr 1fr}
+  .fila-extra,.fila-extra.tres{grid-template-columns:1fr 1fr}
+  .fila-extra .flujo-num,.fila-extra .quitar{grid-column:1/-1}
+  .fila-extra .quitar{width:100%}
+}
+@media (max-width:520px){
+  .comparativa,.doble-cifra{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -679,12 +787,11 @@ select.control{font-family:var(--texto);cursor:pointer}
       <button data-ir="simulacion">Simulación</button>
       <button data-ir="tasas">Tasas</button>
       <button data-ir="anualidades">Anualidades</button>
+      <button data-ir="gradientes">Gradientes</button>
+      <button data-ir="perpetuidades">Perpetuidades</button>
+      <button data-ir="amortizacion">Amortización</button>
       <button data-ir="interacciones">Interacciones</button>
       <button data-ir="acerca">Acerca de</button>
-      <span class="separador-menu" aria-hidden="true"></span>
-      <button class="proximamente" disabled
-        title="Gradientes, perpetuidades y amortización: disponible en el tercer corte">Tercer corte
-        <span class="chip">Próximamente</span></button>
     </nav>
   </div>
 </header>
@@ -698,12 +805,35 @@ select.control{font-family:var(--texto);cursor:pointer}
     <p class="lema">Entiende tu dinero. Simula tus decisiones.</p>
     <p class="portada-texto">
       Una herramienta de educación financiera para entender cómo el tiempo, las tasas
-      y el dinero cambian el valor de una decisión. Ahora también traduce cualquier tasa
-      a cualquier otra y simula series de cuotas.
+      y el dinero cambian el valor de una decisión. Traduce cualquier tasa a cualquier otra,
+      simula series de cuotas iguales o que cambian, perpetuidades y la tabla de amortización
+      completa de un crédito.
     </p>
     <div class="acciones">
       <button class="btn btn-principal btn-grande" data-ir="educacion">Quiero aprender</button>
       <button class="btn btn-secundario btn-grande" data-ir="simulacion">Quiero simular</button>
+    </div>
+
+    <div class="titulo-grupo"><h3>Tercer corte</h3><p>Cuotas que cambian, pagos que no terminan y a dónde va cada peso de un crédito.</p></div>
+    <div class="tarjetas-rapidas" style="margin-top:0">
+      <button class="tarjeta-rapida c3" data-ir="gradientes">
+        <span class="etiqueta-corte c3">Simulador</span>
+        <h3>Gradientes</h3>
+        <span class="formula">A<sub>k</sub> = A<sub>1</sub> + G·(k−1) · A<sub>1</sub>(1+g)<sup>k−1</sup></span>
+        <p>Cuotas que suben o bajan un valor fijo o un porcentaje, también cada cierto tiempo.</p>
+      </button>
+      <button class="tarjeta-rapida c3" data-ir="perpetuidades">
+        <span class="etiqueta-corte c3">Simulador</span>
+        <h3>Perpetuidades</h3>
+        <span class="formula">VP = A / i · VP = A / (i − g)</span>
+        <p>Pagos que nunca terminan: un local en arriendo, un fondo que reparte rendimientos.</p>
+      </button>
+      <button class="tarjeta-rapida c3" data-ir="amortizacion">
+        <span class="etiqueta-corte c3">Simulador</span>
+        <h3>Sistemas de amortización</h3>
+        <span class="formula">Interés = Saldo<sub>t−1</sub> · i</span>
+        <p>La tabla completa de un crédito: francés, alemán, americano, leasing, gracia y más.</p>
+      </button>
     </div>
 
     <div class="titulo-grupo"><h3>Segundo corte</h3><p>Tasas con nombre y apellido, y pagos periódicos.</p></div>
@@ -756,13 +886,18 @@ select.control{font-family:var(--texto);cursor:pointer}
     <div id="edu-indice">
       <div class="encabezado-seccion">
         <p class="rotulo">Educación financiera</p>
-        <h2>Del valor del dinero en el tiempo a las tasas y las cuotas</h2>
+        <h2>Del valor del dinero en el tiempo a la tabla de amortización</h2>
         <p>Primero, las tres formas en que un pago cambia de valor con el tiempo. Después, cómo
-           traducir cualquier tasa y cómo manejar series de cuotas, que se construyen sobre el
+           traducir cualquier tasa y cómo manejar series de cuotas. Al final, cuotas que crecen,
+           pagos que no terminan y cómo se paga un crédito peso a peso. Todo se construye sobre el
            interés compuesto. Elige un tema para ver la explicación completa.</p>
       </div>
 
-      <div class="titulo-grupo" style="margin-top:0"><h3>Primer corte</h3>
+      <div class="titulo-grupo" style="margin-top:0"><h3>Tercer corte</h3>
+        <p>Cuotas que cambian, pagos que nunca terminan y a dónde va cada peso de un crédito.</p></div>
+      <div class="tarjetas-rapidas" id="edu-tarjetas-3" style="margin-top:0"></div>
+
+      <div class="titulo-grupo"><h3>Primer corte</h3>
         <p>¿Los intereses ganados se vuelven a invertir, y cada cuánto?</p></div>
       <div class="tarjetas-rapidas" id="edu-tarjetas" style="margin-top:0"></div>
 
@@ -949,6 +1084,130 @@ select.control{font-family:var(--texto);cursor:pointer}
   </div>
 </section>
 
+<!-- ========================== GRADIENTES ========================== -->
+<section id="pantalla-gradientes" class="pantalla">
+  <div class="envoltura">
+    <div class="encabezado-seccion">
+      <p class="rotulo">Simulador · Tercer corte</p>
+      <h2>Simula una serie de cuotas que cambia</h2>
+      <p>Cuotas que suben o bajan siempre el mismo valor (aritmético) o el mismo porcentaje
+         (geométrico). Escribe la tasa como te la den: el simulador la convierte a la efectiva
+         vencida del período de las cuotas. Cada cuota se lleva a hoy o al final con interés
+         compuesto y se suman.</p>
+    </div>
+
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">1</span><h3>¿Qué operación es?</h3></div>
+      <div class="opciones dos" id="gr-operacion"></div>
+    </div>
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">2</span><h3>¿Cómo cambia la cuota?</h3></div>
+      <div class="opciones dos" id="gr-tipo"></div>
+    </div>
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">3</span><h3>¿Sube o baja?</h3></div>
+      <div class="opciones dos" id="gr-sentido"></div>
+    </div>
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">4</span><h3>Datos de las cuotas</h3></div>
+      <div class="tarjeta"><div class="campos" id="gr-campos"></div></div>
+    </div>
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">5</span><h3>Tasa de interés</h3></div>
+      <div id="gr-tasa"></div>
+    </div>
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">6</span><h3>Pagos únicos y valores adicionales (opcional)</h3></div>
+      <div class="rejilla-2">
+        <div class="tarjeta"><div id="gr-unicos"></div></div>
+        <div class="tarjeta"><div id="gr-adicionales"></div></div>
+      </div>
+    </div>
+
+    <div class="acciones">
+      <button class="btn btn-principal" id="gr-calcular">Calcular VP y VF</button>
+      <button class="btn btn-secundario" id="gr-limpiar">Limpiar</button>
+      <button class="btn btn-secundario" id="gr-ejemplo">Cargar un ejemplo</button>
+    </div>
+    <div id="gr-resultado" style="margin-top:26px"></div>
+  </div>
+</section>
+
+<!-- ========================= PERPETUIDADES ========================= -->
+<section id="pantalla-perpetuidades" class="pantalla">
+  <div class="envoltura">
+    <div class="encabezado-seccion">
+      <p class="rotulo">Simulador · Tercer corte</p>
+      <h2>¿Cuánto vale hoy algo que paga para siempre?</h2>
+      <p>Una perpetuidad es una anualidad que nunca termina. Solo tiene valor presente: como los
+         pagos no se acaban, no existe un "final" donde medir un valor futuro. La tasa se convierte
+         a la efectiva vencida del período de los pagos.</p>
+    </div>
+
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">1</span><h3>¿Qué operación es?</h3></div>
+      <div class="opciones dos" id="pe-operacion"></div>
+    </div>
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">2</span><h3>¿Cómo son los pagos?</h3></div>
+      <div class="opciones tres" id="pe-tipo"></div>
+    </div>
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">3</span><h3>Datos de los pagos</h3></div>
+      <div class="tarjeta"><div class="campos" id="pe-campos"></div></div>
+    </div>
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">4</span><h3>Tasa de interés</h3></div>
+      <div id="pe-tasa"></div>
+    </div>
+
+    <div class="acciones">
+      <button class="btn btn-principal" id="pe-calcular">Calcular el valor presente</button>
+      <button class="btn btn-secundario" id="pe-limpiar">Limpiar</button>
+      <button class="btn btn-secundario" id="pe-ejemplo">Cargar un ejemplo</button>
+    </div>
+    <div id="pe-resultado" style="margin-top:26px"></div>
+  </div>
+</section>
+
+<!-- ===================== SISTEMAS DE AMORTIZACIÓN ===================== -->
+<section id="pantalla-amortizacion" class="pantalla">
+  <div class="envoltura">
+    <div class="encabezado-seccion">
+      <p class="rotulo">Simulador · Tercer corte · Crédito</p>
+      <h2>¿A dónde va cada peso de tu cuota?</h2>
+      <p>Arma la tabla de amortización completa de un crédito: cuánto de cada cuota va a intereses,
+         cuánto a capital, cuánto a otros costos y cuánto se debe después de cada pago. Aquí
+         convergen todos los temas del semestre.</p>
+    </div>
+
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">1</span><h3>Sistema de amortización</h3></div>
+      <div class="opciones tres" id="am-sistema"></div>
+    </div>
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">2</span><h3>Datos del crédito</h3></div>
+      <div class="tarjeta"><div class="campos" id="am-campos"></div></div>
+    </div>
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">3</span><h3>Tasa de interés</h3></div>
+      <div id="am-tasa"></div>
+    </div>
+    <div class="paso">
+      <div class="paso-cab"><span class="paso-num">4</span><h3>Cambios durante el crédito (opcional)</h3></div>
+      <div id="am-eventos"></div>
+    </div>
+
+    <div class="acciones">
+      <button class="btn btn-principal" id="am-calcular">Generar la tabla</button>
+      <button class="btn btn-secundario" id="am-limpiar">Limpiar</button>
+      <button class="btn btn-secundario" id="am-ejemplo">Cargar un ejemplo</button>
+    </div>
+    <div id="am-resultado" style="margin-top:26px"></div>
+  </div>
+</section>
+
+
 <!-- ==================== INTERACCIONES CON IA ==================== -->
 <section id="pantalla-interacciones" class="pantalla">
   <div class="envoltura">
@@ -975,7 +1234,7 @@ select.control{font-family:var(--texto);cursor:pointer}
       <li><b>Qué es</b><span>Una herramienta digital de educación financiera para aprender y
         simular el valor del dinero en el tiempo.</span></li>
       <li><b>Contexto académico</b><span>Proyecto acumulativo de la asignatura Matemáticas
-        Financieras. Versión del segundo corte, 2026-2.</span></li>
+        Financieras. Versión final (tercer corte), 2026-2.</span></li>
       <li><b>Construcción</b><span>Construido con inteligencia artificial.</span></li>
       <li><b>Herramienta de IA utilizada</b><span>Claude, de Anthropic (en el primer corte también
         se exploraron ChatGPT y Bolt.new; ver Interacciones).</span></li>
@@ -984,8 +1243,14 @@ select.control{font-family:var(--texto);cursor:pointer}
       <li><b>Alcance del segundo corte</b><span>Calculadora de conversión de tasas (nominal o
         efectiva, vencida o anticipada, de diaria a anual, cada N meses o cada N días), anualidades vencidas y
         anticipadas con pagos adicionales, y simulador de interés compuesto que convierte la tasa
-        por su cuenta. Simple y continuo conservan la restricción del primer corte. Los gradientes
-        no hacen parte de este corte.</span></li>
+        por su cuenta. Simple y continuo conservan la restricción del primer corte. Todo sigue
+        funcionando igual.</span></li>
+      <li><b>Alcance del tercer corte</b><span>Gradientes aritméticos y geométricos (crecientes y
+        decrecientes, con período propio, pagos únicos y valores adicionales constantes),
+        perpetuidades constantes y con gradiente, y sistemas de amortización francés, alemán y
+        americano con otros costos, costo efectivo anual real, periodo de gracia, abono
+        extraordinario, compra de cartera, leasing y la combinación de eventos. Todos los
+        simuladores nuevos convierten la tasa con la calculadora del segundo corte.</span></li>
       <li><b>Convenciones</b><span>Año de 365 días y 52 semanas. Formato colombiano: punto para
         miles y coma para decimales.</span></li>
       <li><b>Funcionamiento</b><span>Todos los cálculos ocurren en el navegador. No requiere
@@ -997,10 +1262,11 @@ select.control{font-family:var(--texto);cursor:pointer}
         El motor de cálculo no redondea por dentro: trabaja con toda la precisión disponible y
         solo redondea al mostrar los resultados, a dos decimales para dinero. Por eso puede haber
         diferencias de centavos frente a un ejercicio resuelto a mano donde se redondearon los
-        pasos intermedios. Está verificado contra 197 casos de prueba: los 73 del primer corte y
-        124 del segundo, entre ellos las 61 conversiones, los 10 ejercicios de anualidades y las
-        5 preguntas de interés compuesto con conversión de los talleres, todos con la respuesta
-        oficial del profesor.
+pasos intermedios. Está verificado contra 301 casos de prueba: los 73 del primer corte, los
+        124 del segundo y 104 del tercero. Los del tercero salen de los Excel del grupo (talleres de
+        gradientes, perpetuidades y amortización) y de las reglas del enunciado: cuotas que no pueden
+        llegar a cero, gradiente geométrico menor que la tasa, saldo final en cero o en la opción de
+        compra. La tabla de amortización y los gradientes coinciden al centavo con el Excel.
       </p>
     </div>
   </div>
@@ -1010,7 +1276,7 @@ select.control{font-family:var(--texto);cursor:pointer}
 
 <footer class="pie">
   <div class="envoltura">
-    FinanClic · Matemáticas Financieras · Segundo corte 2026-2 · Construido con Claude, de Anthropic ·
+    FinanClic · Matemáticas Financieras · Versión final · Tercer corte 2026-2 · Construido con Claude, de Anthropic ·
     Los cálculos se ejecutan en tu navegador.
   </div>
 </footer>
@@ -1055,6 +1321,87 @@ select.control{font-family:var(--texto);cursor:pointer}
    queden vacíos se ven en la página como "Pendiente de completar",
    para que no se entregue nada incompleto.
    ================================================================== */
+/* ==================================================================
+   INTERACCIONES DEL TERCER CORTE  (mínimo 3: una por tema nuevo y al
+   menos una con un error numérico de la IA). Mismos campos que antes.
+   FALTA: pegar en "enlaceConversacion" el enlace compartible de la
+   conversación con Claude (claude.ai → Compartir). Mientras esté vacío
+   la página lo muestra como "Pendiente de completar".
+   ================================================================== */
+var INTERACCIONES_IA_CORTE3 = [
+
+  /* ---------------------- GRADIENTES ---------------------- */
+  {
+    titulo: 'Gradientes: el ejemplo de clase que el enunciado no deja calcular',
+    promptOriginal: 'comienza con eso, te adjunto los ejercicios que hicimos en excel, ten en cuenta las presentaciones de los ' +
+      'temas que se vieron y depues continua con los cambios al archivo encargado de la pagina',
+    primeraRespuesta: 'Claude leyó los Excel del grupo y la presentación de gradientes, programó el módulo de gradientes (aritmético ' +
+      'y geométrico, creciente y decreciente, con período propio del gradiente, pagos únicos y valores adicionales constantes) y armó ' +
+      'una batería de pruebas con los valores de los Excel. En esa batería puso como respuesta correcta el ejemplo de clase de ' +
+      'gradiente geométrico mensual: cuota de 1.000.000, g = 1,5 % mensual, 16,2 % EA, VP = 12.007.127,15.',
+    problemaDetectado: 'Esas pruebas fallaron porque la herramienta se negó a calcular. Al revisar, el problema no era el código ' +
+      'sino la prueba: 16,2 % EA equivale a 1,2590 % efectivo mensual, que es MENOR que g = 1,5 %. El enunciado del tercer corte dice ' +
+      'que en el gradiente geométrico la tasa efectiva del período del gradiente siempre debe ser mayor que el gradiente; si no, la ' +
+      'herramienta no calcula. La IA había tomado el resultado del Excel como válido sin revisar la regla.',
+    correccionRealizada: 'Se dejó la regla del enunciado como no negociable y esas pruebas se cambiaron para exigir que la herramienta ' +
+      'NO calcule y muestre el mensaje. Los demás ejemplos geométricos (por ejemplo, g = 0,5 % trimestral con 17,85 % EA = 4,19 % ET) ' +
+      'se siguieron verificando al centavo contra el Excel.',
+    resultadoFinal: 'El simulador rechaza el caso con un mensaje que muestra las dos tasas: "la tasa efectiva del período del ' +
+      'gradiente (1,2590 %) debe ser mayor que el gradiente (1,5000 %)". Los talleres Ex1, EX4 y los de clase coinciden con el Excel.',
+    parteVisible: 'Gradientes → mensaje de error cuando g es igual o mayor que la tasa del período del gradiente, y la nota bajo la tasa ' +
+      'que muestra la tasa del período del gradiente.',
+    enlaceConversacion: 'https://claude.ai/share/d0f56e7e-ccf3-4359-8da4-65823476f518',
+    documentaError: false
+  },
+
+  /* ---------------------- PERPETUIDADES (error numérico) ---------------------- */
+  {
+    titulo: 'Perpetuidades: con g igual a la tasa, la herramienta daba un valor presente gigantesco',
+    promptOriginal: '(Mismo prompt de la interacción anterior.) Al correr la batería de pruebas de validaciones se probó una ' +
+      'perpetuidad geométrica con A = 1.000, i = 1 % y g = 1 %, que según el enunciado no se debe calcular.',
+    primeraRespuesta: 'El módulo de perpetuidades que programó la IA comparaba la tasa y el gradiente con "J > g" y SÍ calculó: ' +
+      'VP = 1.000 ÷ (i − g) = 115.292.150.460.684.700.000 (unos 1,15 × 10²⁰ pesos). Lo mismo pasaba en el gradiente geométrico finito.',
+    problemaDetectado: 'Con g = i el valor presente de una perpetuidad geométrica es infinito y la regla del enunciado exige no ' +
+      'calcular. El computador guarda (1 + 0,01)¹ − 1 como 0,010000000000000009, un poquito más que 0,01, así que la comparación ' +
+      'dejaba pasar el caso y dividía entre 0,0000000000000000087.',
+    correccionRealizada: 'Se cambió la comparación por una con tolerancia: la tasa debe superar al gradiente por más de 0,0000000001 %. ' +
+      'Se agregaron pruebas para g = i y g > i en perpetuidades y en gradientes finitos.',
+    resultadoFinal: 'Con g = i la herramienta ya no calcula y explica por qué: si el pago crece igual o más rápido de lo que el interés ' +
+      'lo encoge, la suma nunca se detiene. Las 104 pruebas del tercer corte pasan.',
+    parteVisible: 'Perpetuidades → mensaje "La tasa efectiva del período del gradiente debe ser mayor que el gradiente…" y la sección ' +
+      'educativa "¿Por qué en el geométrico la tasa tiene que ser mayor que el gradiente?".',
+    enlaceConversacion: 'https://claude.ai/share/d0f56e7e-ccf3-4359-8da4-65823476f518',
+    documentaError: true,
+    valorEquivocado: 'VP = $ 115.292.150.460.684.700.000 (la herramienta calculaba con A = 1.000, i = 1 %, g = 1 %)',
+    valorCorrecto: 'No se calcula: con g = i el valor presente es infinito (el enunciado exige que la tasa sea mayor que el gradiente)',
+    razonDelError: 'Error de redondeo del computador: (1 + 0,01)^1 − 1 queda en 0,010000000000000009, apenas mayor que 0,01, y la ' +
+      'comparación "tasa > gradiente" sin tolerancia lo dejaba pasar.'
+  },
+
+  /* ---------------------- AMORTIZACIÓN ---------------------- */
+  {
+    titulo: 'Amortización: verificación contra el taller y ajustes de la tabla',
+    promptOriginal: '(Mismo prompt de las interacciones anteriores: construir el simulador de amortización con los Excel del grupo ' +
+      'y la presentación de sistemas de amortización.)',
+    primeraRespuesta: 'Claude programó un solo motor de tabla para francés, alemán, americano (con y sin pago de intereses) y leasing, ' +
+      'con otros costos, costo efectivo anual con TIR, periodo de gracia, abono extraordinario, compra de cartera y combinaciones. Lo ' +
+      'comparó con las hojas del taller: Laura (cuota 323.972,36 y costo 31,80 % EA), Andrés (alemán), Valentina (abono de 7.000.000 en ' +
+      'la cuota 24, cuota nueva 4.319.095,30), Camila (compra de cartera desde la cuota 19), Lorenzo (14 meses de gracia con intereses) ' +
+      'y el leasing con opción del 7 %. Todas coincidieron al centavo.',
+    problemaDetectado: 'Al revisar la página en el navegador con el reto de clase (leasing + gracia + compra de cartera) aparecieron tres ' +
+      'fallas de presentación: la gráfica cortaba las cifras grandes del eje, la primera cuota después de la gracia decía "recalculada" ' +
+      'cuando en realidad es la primera cuota fija, y aparecía una nota de "Otros costos" en un crédito que no tenía otros costos.',
+    correccionRealizada: 'Se amplió el margen de la gráfica para cifras de millones, cada recálculo de la cuota ahora dice su motivo ' +
+      '(al terminar la gracia, con la tasa nueva o después del abono) y la nota de otros costos solo sale si los hay.',
+    resultadoFinal: 'Tabla con validación visible del saldo final (0, o la opción de compra en el leasing), explicación de cada ' +
+      'recálculo con su fórmula PAGO, costo efectivo anual real con TIR y la comparación lado a lado de los sistemas.',
+    parteVisible: 'Amortización → "Cómo se construyó la tabla", la gráfica "A dónde va cada peso" y la vista "El mismo crédito por los ' +
+      'tres sistemas".',
+    enlaceConversacion: 'https://claude.ai/share/d0f56e7e-ccf3-4359-8da4-65823476f518',
+    documentaError: false
+  }
+];
+
 var INTERACCIONES_IA_CORTE2 = [
 
   /* ---------------------- TARJETA 1 ---------------------- */
@@ -2813,6 +3160,422 @@ var INTERACCIONES_IA = [
     }
   };
 
+  /* ===================================================================
+     13. TERCER CORTE — utilidades compartidas
+     =================================================================== */
+
+  /** Cuota fija (Excel PAGO/PMT) para saldar "saldo" en r periodos dejando "vf" al final. */
+  function pagoFijo(i, r, saldo, vf) {
+    vf = vf || 0;
+    if (r <= 0) throw ErrorMotor('No quedan cuotas para pagar el saldo');
+    if (i === 0) return (saldo - vf) / r;
+    var f = Math.pow(1 + i, r);
+    return (saldo * f - vf) * i / (f - 1);
+  }
+
+  /** TIR de una lista de flujos por periodo (indice = periodo). Bisección robusta + Newton. */
+  function tir(flujos) {
+    var vpn = function (r) {
+      var s = 0;
+      for (var t = 0; t < flujos.length; t++) s += flujos[t] / Math.pow(1 + r, t);
+      return s;
+    };
+    var a = -0.9999, b = 1;
+    var fa = vpn(a), fb = vpn(b);
+    var guard = 0;
+    while (fa * fb > 0 && guard < 60) { b = b * 2 + 1; fb = vpn(b); guard++; }
+    if (fa * fb > 0) throw ErrorMotor('No se pudo hallar la TIR de estos flujos');
+    for (var k = 0; k < 300; k++) {
+      var m = (a + b) / 2, fm = vpn(m);
+      if (Math.abs(fm) < 1e-10 || (b - a) / 2 < 1e-15) return m;
+      if (fa * fm < 0) { b = m; fb = fm; } else { a = m; fa = fm; }
+    }
+    return (a + b) / 2;
+  }
+
+  /** 1234567.5 -> "1.234.567,50" (formato colombiano para los mensajes del motor). */
+  function cop(v) {
+    var x = Math.abs(v).toFixed(2).split('.');
+    return (v < 0 ? '−' : '') + x[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + x[1];
+  }
+
+  function exigirEntero(v, campo, min, mensaje) {
+    if (!esNumeroFinito(v) || Math.floor(v) !== v || v < min) throw ErrorMotor(mensaje, campo);
+    return v;
+  }
+
+  /* ===================================================================
+     14. MODULO GRADIENTES  (tercer corte, siempre vencidos)
+
+     Reglas no negociables del enunciado:
+       - La tasa que entra es la efectiva vencida del periodo de la cuota.
+       - Ninguna cuota puede ser cero ni negativa.
+       - Geometrico: la efectiva del PERIODO DEL GRADIENTE debe ser mayor
+         que el gradiente.
+       - Solo se calculan VP y VF.
+
+     Metodo del profesor: cada cuota se lleva al momento del calculo con
+     interes compuesto y se suman.
+         VP = Σ cuota_k / (1+i)^k        VF = Σ cuota_k · (1+i)^(n-k)
+
+     El gradiente puede cambiar cada m cuotas (m = 1 si no se dice):
+         escalon(k) = floor((k-1)/m)       primer cambio en la cuota m+1
+         aritmetico  cuota_k = A1 + escalon·G
+         geometrico  cuota_k = A1 · (1+g)^escalon
+     (G y g llevan signo: negativos si el gradiente es decreciente.)
+
+     Valores adicionales constantes cada q cuotas (q, 2q, 3q...): se suman
+     a esa cuota y NO crecen con el gradiente.
+     Pagos unicos en cualquier periodo 0..n: se trasladan aparte.
+     =================================================================== */
+
+  var Gradientes = {
+
+    normalizar: function (cfg) {
+      var tipo = cfg.tipo === 'geometrico' ? 'geometrico' : (cfg.tipo === 'aritmetico' ? 'aritmetico' : null);
+      if (!tipo) throw ErrorMotor('Elige si el gradiente es aritmético o geométrico');
+      var sentido = cfg.sentido === 'decreciente' ? 'decreciente' : 'creciente';
+      var i = cfg.i;
+      if (!esNumeroFinito(i)) throw ErrorMotor('Falta la tasa de interés', 'tasa');
+      if (i < 0) throw ErrorMotor('La tasa no puede ser negativa', 'tasa');
+      exigirEntero(cfg.n, 'n', 1, 'El número de cuotas debe ser un número entero mayor que cero');
+      if (!esNumeroFinito(cfg.A1)) throw ErrorMotor('Falta el valor de la primera cuota', 'A1');
+      if (cfg.A1 <= 0) throw ErrorMotor('La primera cuota debe ser mayor que cero', 'A1');
+      if (!esNumeroFinito(cfg.G)) throw ErrorMotor('Falta el valor del gradiente', 'G');
+      if (cfg.G < 0) throw ErrorMotor('Escribe el gradiente sin signo y elige si es creciente o decreciente', 'G');
+      var m = (cfg.cada === undefined || cfg.cada === null) ? 1 : cfg.cada;
+      exigirEntero(m, 'cada', 1, 'El gradiente debe cambiar cada un número entero de cuotas (1 o más)');
+      var signo = sentido === 'decreciente' ? -1 : 1;
+      var iG = Math.pow(1 + i, m) - 1; // efectiva del periodo del gradiente
+      if (tipo === 'geometrico') {
+        if (sentido === 'decreciente' && cfg.G >= 1) {
+          throw ErrorMotor('Un gradiente geométrico decreciente de 100 % o más dejaría las cuotas en cero o negativas', 'G');
+        }
+        if (!(iG > cfg.G + 1e-12)) {
+          throw ErrorMotor('En el gradiente geométrico la tasa efectiva del período del gradiente (' +
+            (iG * 100).toFixed(4).replace('.', ',') + ' %) debe ser mayor que el gradiente (' +
+            (cfg.G * 100).toFixed(4).replace('.', ',') + ' %). Con estos datos no se calcula.', 'G');
+        }
+      }
+      var adic = (cfg.adicionales || []).map(function (a, k) {
+        var et = 'valor adicional ' + (k + 1);
+        if (!esNumeroFinito(a.monto) || a.monto <= 0) throw ErrorMotor('El ' + et + ' debe ser mayor que cero', 'adicional');
+        exigirEntero(a.cada, 'adicional', 1, 'Indica cada cuántas cuotas se paga el ' + et + ' (entero, 1 o más)');
+        if (a.cada > cfg.n) throw ErrorMotor('El ' + et + ' se paga cada ' + a.cada + ' cuotas, pero solo hay ' + cfg.n, 'adicional');
+        return { monto: a.monto, cada: a.cada };
+      });
+      var unicos = (cfg.pagosUnicos || []).map(function (p, k) {
+        var et = 'pago único ' + (k + 1);
+        if (!esNumeroFinito(p.periodo)) throw ErrorMotor('Falta el momento del ' + et, 'unico');
+        if (p.periodo < 0) throw ErrorMotor('El momento del ' + et + ' no puede ser negativo', 'unico');
+        if (p.periodo > cfg.n) throw ErrorMotor('El ' + et + ' ocurre en el período ' + p.periodo +
+          ', después de la última cuota (período ' + cfg.n + ')', 'unico');
+        if (!esNumeroFinito(p.monto) || p.monto <= 0) throw ErrorMotor('El valor del ' + et + ' debe ser mayor que cero', 'unico');
+        return { periodo: p.periodo, monto: p.monto, signo: p.sentido === 'contrario' ? -1 : 1, descripcion: p.descripcion || '' };
+      });
+      return { tipo: tipo, sentido: sentido, signo: signo, i: i, n: cfg.n, A1: cfg.A1, G: cfg.G, m: m, iG: iG,
+               adicionales: adic, unicos: unicos };
+    },
+
+    /** Cuota base (sin adicionales) de la cuota k. */
+    base: function (c, k) {
+      var e = Math.floor((k - 1) / c.m);
+      return c.tipo === 'aritmetico' ? c.A1 + c.signo * c.G * e : c.A1 * Math.pow(1 + c.signo * c.G, e);
+    },
+
+    calcular: function (cfg) {
+      var c = Gradientes.normalizar(cfg);
+      var i = c.i, n = c.n;
+      var filas = [], vpC = 0, vfC = 0, totalNom = 0, k;
+      for (k = 1; k <= n; k++) {
+        var b = Gradientes.base(c, k);
+        if (!(b > 1e-9)) {
+          throw ErrorMotor('Con ese gradiente decreciente la cuota ' + k + ' quedaría en ' +
+            cop(b) +
+            '. Ninguna cuota puede ser cero ni negativa, así que no se calcula. Reduce el gradiente o el número de cuotas.', 'G');
+        }
+        var extra = 0;
+        c.adicionales.forEach(function (a) { if (k % a.cada === 0) extra += a.monto; });
+        var tot = b + extra;
+        var fvp = Math.pow(1 + i, -k), fvf = Math.pow(1 + i, n - k);
+        filas.push({ k: k, escalon: Math.floor((k - 1) / c.m), base: b, extra: extra, total: tot,
+                     vp: tot * fvp, vf: tot * fvf });
+        vpC += tot * fvp; vfC += tot * fvf; totalNom += tot;
+      }
+      var vpU = 0, vfU = 0, nomU = 0;
+      var unicos = c.unicos.map(function (p) {
+        var a = p.signo * p.monto * Math.pow(1 + i, -p.periodo);
+        var f = p.signo * p.monto * Math.pow(1 + i, n - p.periodo);
+        vpU += a; vfU += f; nomU += p.signo * p.monto;
+        return { periodo: p.periodo, monto: p.monto, signo: p.signo, descripcion: p.descripcion, vp: a, vf: f };
+      });
+      var vp = vpC + vpU;
+      // Comprobacion con formula cerrada (solo series "puras": gradiente cada cuota, sin extras)
+      var formula = null;
+      if (c.m === 1 && !c.adicionales.length) {
+        var v = Math.pow(1 + i, -n), an = (i === 0) ? n : (1 - v) / i;
+        if (c.tipo === 'aritmetico') {
+          var Gs = c.signo * c.G;
+          var vpF = (i === 0) ? c.A1 * n + Gs * n * (n - 1) / 2 : c.A1 * an + (Gs / i) * (an - n * v);
+          formula = { vp: vpF, vf: vpF * Math.pow(1 + i, n) };
+        } else {
+          var gs = c.signo * c.G;
+          var vpG = Math.abs(i - gs) < 1e-15 ? c.A1 * n / (1 + i)
+            : c.A1 * (1 - Math.pow((1 + gs) / (1 + i), n)) / (i - gs);
+          formula = { vp: vpG, vf: vpG * Math.pow(1 + i, n) };
+        }
+      }
+      return {
+        tipo: c.tipo, sentido: c.sentido, i: i, iG: c.iG, n: n, m: c.m, A1: c.A1, G: c.G,
+        filas: filas, unicos: unicos, adicionales: c.adicionales,
+        vpCuotas: vpC, vfCuotas: vfC, vpUnicos: vpU, vfUnicos: vfU,
+        vp: vp, vf: vp * Math.pow(1 + i, n),
+        ultimaCuota: filas[n - 1].base, totalNominal: totalNom + nomU, formula: formula
+      };
+    }
+  };
+
+  /* ===================================================================
+     15. MODULO PERPETUIDADES  (tercer corte, siempre vencidas)
+
+       constante     VP = A / i
+       aritmetica    VP = A / i + G / i²
+       geometrica    VP = A / (i − g)          (i > g)
+
+     Con el gradiente aplicado cada m cuotas (J = (1+i)^m − 1, la efectiva
+     del periodo del gradiente), cada bloque de m cuotas iguales equivale a
+     un solo pago A·s(m,i) = A·J/i al final del bloque. Asi:
+       aritmetica    VP = A / i + G / (i · J)
+       geometrica    VP = (A · J / i) / (J − g)       (J > g)
+     Con m = 1, J = i y se recuperan las formulas del profesor.
+     Nunca hay valor futuro.
+     =================================================================== */
+
+  var Perpetuidades = {
+
+    calcular: function (cfg) {
+      var tipo = cfg.tipo;
+      if (['constante', 'aritmetico', 'geometrico'].indexOf(tipo) === -1) throw ErrorMotor('Elige el tipo de perpetuidad');
+      var i = cfg.i;
+      if (!esNumeroFinito(i)) throw ErrorMotor('Falta la tasa de interés', 'tasa');
+      if (i < 0) throw ErrorMotor('La tasa no puede ser negativa', 'tasa');
+      if (i === 0) throw ErrorMotor('Con tasa de 0 % una perpetuidad valdría infinito: ningún pago futuro se "encoge". ' +
+        'La tasa debe ser mayor que cero', 'tasa');
+      if (!esNumeroFinito(cfg.A) || cfg.A <= 0) throw ErrorMotor('La cuota de la perpetuidad debe ser mayor que cero', 'A');
+      var m = (cfg.cada === undefined || cfg.cada === null) ? 1 : cfg.cada;
+      exigirEntero(m, 'cada', 1, 'El gradiente debe aplicarse cada un número entero de cuotas (1 o más)');
+      var G = 0;
+      if (tipo !== 'constante') {
+        if (!esNumeroFinito(cfg.G)) throw ErrorMotor('Falta el valor del gradiente', 'G');
+        if (cfg.G < 0) throw ErrorMotor('El gradiente de una perpetuidad siempre es positivo: la herramienta no acepta gradientes negativos', 'G');
+        G = cfg.G;
+      }
+      var J = Math.pow(1 + i, m) - 1;
+      var vp, partes;
+      if (tipo === 'constante') {
+        vp = cfg.A / i; partes = { cuotas: vp, gradiente: 0 };
+      } else if (tipo === 'aritmetico') {
+        var p1 = cfg.A / i, p2 = G / (i * J);
+        vp = p1 + p2; partes = { cuotas: p1, gradiente: p2 };
+      } else {
+        if (!(J > G + 1e-12)) {
+          throw ErrorMotor('La tasa efectiva del período del gradiente (' + (J * 100).toFixed(4).replace('.', ',') +
+            ' %) debe ser mayor que el gradiente (' + (G * 100).toFixed(4).replace('.', ',') + ' %). Si el pago crece ' +
+            'igual o más rápido de lo que el interés lo "encoge", los pagos lejanos no se hacen pequeños y la suma ' +
+            'nunca se detiene: el valor presente sería infinito. Por eso no se calcula.', 'G');
+        }
+        var Aeq = cfg.A * J / i;
+        vp = Aeq / (J - G); partes = { cuotas: vp, gradiente: 0, Aeq: Aeq };
+      }
+      return { tipo: tipo, i: i, J: J, m: m, A: cfg.A, G: G, vp: vp, partes: partes };
+    },
+
+    /** Cuota k de la perpetuidad (para tablas y para mostrar la convergencia). */
+    cuota: function (r, k) {
+      var e = Math.floor((k - 1) / r.m);
+      if (r.tipo === 'aritmetico') return r.A + r.G * e;
+      if (r.tipo === 'geometrico') return r.A * Math.pow(1 + r.G, e);
+      return r.A;
+    },
+
+    /** Suma parcial de los primeros N pagos traídos a hoy. */
+    sumaParcial: function (r, N) {
+      var s = 0;
+      for (var k = 1; k <= N; k++) s += Perpetuidades.cuota(r, k) / Math.pow(1 + r.i, k);
+      return s;
+    }
+  };
+
+  /* ===================================================================
+     16. MODULO AMORTIZACION  (tercer corte)
+
+     Tabla: n | Cuota | Interes | Otros | Abono a capital | Saldo  (+ Abono adicional)
+       Interes_t  = Saldo_{t-1} · i_t              (interes compuesto)
+       Cuota_t    = base_t + Otros_t + Adicional_t (la cuota reportada incluye otros)
+       Abono_t    = Cuota_t − Interes_t − Otros_t
+       Saldo_t    = Saldo_{t-1} − Abono_t
+
+     base_t segun el sistema:
+       frances / leasing  cuota fija = PAGO(i; r; −saldo; VF)   (r = cuotas que faltan)
+                          VF = 0 o la opcion de compra en el leasing.
+                          Se recalcula al terminar la gracia, desde la cuota de una
+                          compra de cartera y en la cuota siguiente a un abono.
+       aleman             interes + saldo / cuotas que faltan (abono fijo)
+       americano SI       0 y en la ultima: saldo + interes (todo se paga al final)
+       americano CI       interes y en la ultima: interes + saldo
+       gracia SI / CI     0 / interes   (el plazo total incluye la gracia)
+
+     Costo efectivo anual real: TIR de los flujos (+desembolso, −cuotas, y en el
+     leasing −opcion de compra al final) convertida a efectiva anual.
+     =================================================================== */
+
+  var Amortizacion = {
+
+    SISTEMAS: ['frances', 'aleman', 'americanoSI', 'americanoCI', 'leasing'],
+
+    tabla: function (cfg) {
+      var sis = cfg.sistema;
+      if (Amortizacion.SISTEMAS.indexOf(sis) === -1) throw ErrorMotor('Elige un sistema de amortización');
+      if (!esNumeroFinito(cfg.monto) || cfg.monto <= 0) throw ErrorMotor('El monto del crédito debe ser mayor que cero', 'monto');
+      var n = cfg.n;
+      exigirEntero(n, 'n', 1, 'El plazo debe ser un número entero de cuotas mayor que cero');
+      var i1 = cfg.i;
+      if (!esNumeroFinito(i1)) throw ErrorMotor('Falta la tasa de interés', 'tasa');
+      if (i1 < 0) throw ErrorMotor('La tasa no puede ser negativa', 'tasa');
+      var otros1 = cfg.otros || 0;
+      if (!esNumeroFinito(otros1) || otros1 < 0) throw ErrorMotor('Los otros costos no pueden ser negativos', 'otros');
+      var esFr = sis === 'frances' || sis === 'leasing';
+      var esAm = sis === 'americanoSI' || sis === 'americanoCI';
+
+      // Leasing
+      var VF = 0, op = null;
+      if (sis === 'leasing') {
+        op = cfg.opcionCompra;
+        if (!esNumeroFinito(op) || op <= 0 || op >= 1) throw ErrorMotor('La opción de compra debe ser un porcentaje mayor que 0 % y menor que 100 % del valor del bien', 'opcion');
+        VF = cfg.monto * op;
+      }
+      // Gracia
+      var g = 0, gTipo = null;
+      if (cfg.gracia && cfg.gracia.periodos) {
+        if (!esFr) throw ErrorMotor('El periodo de gracia al inicio se aplica seguido del sistema francés (o en el leasing)', 'gracia');
+        g = cfg.gracia.periodos;
+        exigirEntero(g, 'gracia', 1, 'Los periodos de gracia deben ser un número entero mayor que cero');
+        if (g >= n) throw ErrorMotor('Los ' + g + ' periodos de gracia no pueden ocupar todo el plazo de ' + n +
+          ' cuotas: el plazo total incluye la gracia y deben quedar cuotas para pagar', 'gracia');
+        gTipo = cfg.gracia.tipo === 'conIntereses' ? 'conIntereses' : 'sinIntereses';
+      }
+      // Abonos extraordinarios
+      var abonos = {};
+      (cfg.abonos || []).forEach(function (a, k) {
+        if (!esFr) throw ErrorMotor('El abono extraordinario a capital se aplica en el sistema francés y en el leasing', 'abono');
+        var et = 'abono extraordinario ' + (k + 1);
+        exigirEntero(a.periodo, 'abono', 1, 'El ' + et + ' debe ir en una cuota entre 1 y ' + (n - 1));
+        if (a.periodo >= n) throw ErrorMotor('El ' + et + ' va en la cuota ' + a.periodo + ': debe ser antes de la última (' + n +
+          ') para que haya cuotas que recalcular', 'abono');
+        if (!esNumeroFinito(a.monto) || a.monto <= 0) throw ErrorMotor('El valor del ' + et + ' debe ser mayor que cero', 'abono');
+        abonos[a.periodo] = (abonos[a.periodo] || 0) + a.monto;
+      });
+      // Compra de cartera
+      var cc = null;
+      if (cfg.compra) {
+        if (esAm) throw ErrorMotor('La compra de cartera se aplica en el sistema francés, el alemán y el leasing', 'compra');
+        exigirEntero(cfg.compra.desde, 'compra', 2, 'La compra de cartera empieza en una cuota entre 2 y ' + n);
+        if (cfg.compra.desde > n) throw ErrorMotor('La compra de cartera empieza en la cuota ' + cfg.compra.desde +
+          ', pero el crédito solo tiene ' + n, 'compra');
+        if (!esNumeroFinito(cfg.compra.i) || cfg.compra.i < 0) throw ErrorMotor('La nueva tasa de la compra de cartera no puede ser negativa', 'compra');
+        var o2 = (cfg.compra.otros === undefined || cfg.compra.otros === null) ? otros1 : cfg.compra.otros;
+        if (!esNumeroFinito(o2) || o2 < 0) throw ErrorMotor('Los nuevos otros costos no pueden ser negativos', 'compra');
+        cc = { desde: cfg.compra.desde, i: cfg.compra.i, otros: o2 };
+      }
+
+      var filas = [{ n: 0, cuota: 0, interes: 0, otros: 0, abono: 0, adicional: 0, saldo: cfg.monto, fase: 'desembolso' }];
+      var eventos = [];
+      var saldo = cfg.monto, A = null, recalc = true, abonoFijo = null;
+      var tot = { cuota: 0, interes: 0, otros: 0, abono: 0, adicional: 0 };
+      for (var t = 1; t <= n; t++) {
+        var nueva = cc && t >= cc.desde;
+        var it = nueva ? cc.i : i1, ot = nueva ? cc.otros : otros1;
+        if (cc && t === cc.desde) {
+          recalc = true;
+          eventos.push({ periodo: t, tipo: 'compra', saldo: saldo, tasa: it, otros: ot });
+        }
+        var interes = saldo * it, base, fase = 'normal';
+        var resto = n - t + 1;
+        if (esFr) {
+          if (t <= g) {
+            base = gTipo === 'conIntereses' ? interes : 0;
+            fase = 'gracia';
+          } else {
+            if (recalc || A === null) {
+              A = pagoFijo(it, resto, saldo, VF);
+              eventos.push({ periodo: t, tipo: 'cuota', cuota: A, saldo: saldo, tasa: it, restantes: resto, vf: VF });
+              recalc = false;
+            }
+            base = A;
+          }
+        } else if (sis === 'aleman') {
+          if (abonoFijo === null || (cc && t === cc.desde)) {
+            abonoFijo = saldo / resto;
+            eventos.push({ periodo: t, tipo: 'abonoFijo', abonoFijo: abonoFijo, saldo: saldo, tasa: it, restantes: resto });
+          }
+          base = interes + abonoFijo;
+        } else if (sis === 'americanoSI') {
+          base = t < n ? 0 : saldo + interes;
+          fase = t < n ? 'gracia' : 'normal';
+        } else {
+          base = t < n ? interes : interes + saldo;
+          fase = t < n ? 'gracia' : 'normal';
+        }
+        var ad = abonos[t] || 0;
+        var cuota = base + ot + ad;
+        var abono = cuota - interes - ot;
+        saldo = saldo - abono;
+        if (Math.abs(saldo) < 1e-7) saldo = 0;
+        if (ad) {
+          if (saldo < VF - 0.005) throw ErrorMotor('El abono extraordinario de la cuota ' + t + ' es mayor que lo que se debe en ese momento', 'abono');
+          recalc = true;
+          eventos.push({ periodo: t, tipo: 'abono', monto: ad, saldo: saldo });
+        }
+        filas.push({ n: t, cuota: cuota, interes: interes, otros: ot, abono: abono, adicional: ad, saldo: saldo,
+                     fase: fase, tasa: it, nueva: !!nueva });
+        tot.cuota += cuota; tot.interes += interes; tot.otros += ot; tot.abono += abono; tot.adicional += ad;
+      }
+
+      // Flujos de efectivo y costo real
+      var flujos = filas.map(function (f) { return f.n === 0 ? cfg.monto : -f.cuota; });
+      if (sis === 'leasing') flujos[n] -= VF;
+      var tirP = tir(flujos);
+      var nc = cfg.periodosPorAnio;
+      var costoEA = esNumeroFinito(nc) && nc > 0 ? Math.pow(1 + tirP, nc) - 1 : null;
+
+      var primera = null;
+      for (var q = 1; q <= n; q++) if (filas[q].cuota > 0) { primera = filas[q]; break; }
+      return {
+        sistema: sis, monto: cfg.monto, n: n, i: i1, otros: otros1, filas: filas, eventos: eventos,
+        gracia: g ? { periodos: g, tipo: gTipo } : null, compra: cc, abonos: cfg.abonos || [],
+        opcionCompra: op, valorOpcion: VF, totales: tot,
+        totalPagado: tot.cuota + VF,
+        saldoFinal: filas[n].saldo, saldoEsperado: VF,
+        cuadra: Math.abs(filas[n].saldo - VF) < 0.01,
+        primeraCuota: filas[1].cuota, primeraConPago: primera,
+        flujos: flujos, tirPeriodica: tirP, costoEA: costoEA, periodosPorAnio: nc
+      };
+    },
+
+    /** El mismo crédito por los cuatro sistemas, para compararlos lado a lado. */
+    comparar: function (cfg) {
+      return ['frances', 'aleman', 'americanoCI', 'americanoSI'].map(function (s) {
+        var r = Amortizacion.tabla({ sistema: s, monto: cfg.monto, n: cfg.n, i: cfg.i, otros: cfg.otros,
+                                     periodosPorAnio: cfg.periodosPorAnio });
+        return { sistema: s, primeraCuota: r.primeraCuota, intereses: r.totales.interes,
+                 totalPagado: r.totalPagado, costoEA: r.costoEA, ultimaCuota: r.filas[r.n].cuota, r: r };
+      });
+    },
+
+    pagoFijo: pagoFijo,
+    tir: tir
+  };
+
   /* =================================================================== */
 
   return {
@@ -2828,8 +3591,11 @@ var INTERACCIONES_IA = [
     Ecuacion: Ecuacion,
     Tasas: Tasas,
     Anualidades: Anualidades,
+    Gradientes: Gradientes,
+    Perpetuidades: Perpetuidades,
+    Amortizacion: Amortizacion,
     Errores: Errores,
-    version: '3.0.0-corte2'
+    version: '4.0.0-corte3'
   };
 });
 
@@ -6479,6 +7245,1552 @@ var Anu = {
 };
 
 /* ==================================================================
+   11. TERCER CORTE — gradientes, perpetuidades y amortización
+   Toda la matemática vive en M.Gradientes, M.Perpetuidades,
+   M.Amortizacion y M.Tasas. Aquí solo hay formularios y resultados.
+   Usan el mismo componente de tasa (TasaUI) que el segundo corte.
+   ================================================================== */
+var C3 = {
+
+  esc: function (t) {
+    return String(t === undefined || t === null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  },
+
+  d: function (v, mon) { return Fmt.dinero(v, mon || 'COP'); },
+
+  /** Botones grandes de opción, como en los cortes anteriores. */
+  grupo: function (cont, lista, E, campo, alCambiar) {
+    cont.innerHTML = '';
+    lista.forEach(function (o) {
+      var b = el('button', { 'class': 'opcion', type: 'button', 'data-op': o.id,
+        'aria-pressed': E[campo] === o.id ? 'true' : 'false' },
+        (o.icono ? '<span class="icono">' + o.icono + '</span>' : '') +
+        '<span><strong>' + o.titulo + '</strong><small>' + o.sub + '</small></span>');
+      b.addEventListener('click', function () { E[campo] = o.id; alCambiar(); });
+      cont.appendChild(b);
+    });
+  },
+
+  opcionesPeriodo: function (valor) {
+    return TasaUI.PERIODOS.map(function (p) {
+      var txt = p[1].replace(/ · .*$/, '');
+      if (p[0] === 'quintumestral') txt = 'Quintumestral (cada 5 meses)';
+      if (p[0] === 'cadaNMeses') txt = 'Cada N meses (otro número)';
+      if (p[0] === 'cadaNDias') txt = 'Cada N días (otro número)';
+      return '<option value="' + p[0] + '"' + (valor === p[0] ? ' selected' : '') + '>' + txt + '</option>';
+    }).join('');
+  },
+
+  campoSelect: function (id, clave, etiqueta, opcionesHTML, pista) {
+    return '<div class="campo"><label for="' + id + '">' + etiqueta + '</label><select class="control" id="' + id +
+      '" data-c="' + clave + '">' + opcionesHTML + '</select>' + (pista ? '<span class="pista">' + pista + '</span>' : '') + '</div>';
+  },
+
+  campoTexto: function (id, clave, etiqueta, valor, ph, pista, sufijo) {
+    return '<div class="campo"><label for="' + id + '">' + etiqueta + '</label>' +
+      (sufijo ? '<div class="con-simbolo">' : '') +
+      '<input type="text" inputmode="decimal" class="control" id="' + id + '" data-c="' + clave + '" value="' +
+      C3.esc(valor) + '" placeholder="' + (ph || '') + '"' + (sufijo ? ' style="padding-left:13px"' : '') + '>' +
+      (sufijo ? '<span class="sufijo">' + sufijo + '</span></div>' : '') +
+      (pista ? '<span class="pista">' + pista + '</span>' : '') + '</div>';
+  },
+
+  campoDinero: function (id, clave, etiqueta, valor, moneda, pista) {
+    return '<div class="campo"><label for="' + id + '">' + etiqueta + '</label>' +
+      '<div class="con-simbolo"><span class="simbolo">' + Fmt.MONEDAS[moneda || 'COP'] + '</span>' +
+      '<input type="text" inputmode="decimal" class="control" id="' + id + '" data-c="' + clave +
+      '" data-dinero="1" placeholder="1.000.000" value="' + C3.esc(valor) + '"></div>' +
+      (pista ? '<span class="pista">' + pista + '</span>' : '') + '</div>';
+  },
+
+  campoMoneda: function (id, valor) {
+    return C3.campoSelect(id, 'moneda', 'Moneda', ['COP', 'USD', 'EUR'].map(function (m) {
+      return '<option value="' + m + '"' + (valor === m ? ' selected' : '') + '>' + m + ' (' + Fmt.MONEDAS[m] + ')</option>';
+    }).join(''));
+  },
+
+  /** Conecta los campos data-c de un contenedor con el estado E. */
+  enlazar: function (cont, E, alRepintar, alEscribir) {
+    $$('[data-c]', cont).forEach(function (n) {
+      var ev = n.tagName === 'SELECT' ? 'change' : 'input';
+      n.addEventListener(ev, function () {
+        E[n.dataset.c] = n.value;
+        if (n.tagName === 'SELECT') alRepintar(); else if (alEscribir) alEscribir(n.dataset.c);
+      });
+      if (n.dataset.dinero) n.addEventListener('blur', function () { Fmt.normalizarCampo(n); E[n.dataset.c] = n.value; });
+    });
+  },
+
+  infoPeriodo: function (clave, mesesN) {
+    return M.Tasas.periodo(clave, TasaUI.esN(clave) ? Fmt.parsear(mesesN) : undefined);
+  },
+
+  entero: function (txt, nombre, min) {
+    var v = Fmt.parsear(txt);
+    if (!isFinite(v)) throw new Error('Falta ' + nombre + '.');
+    if (Math.floor(v) !== v) throw new Error(nombre.charAt(0).toUpperCase() + nombre.slice(1) + ' debe ser un número entero.');
+    if (v < (min === undefined ? 1 : min)) throw new Error(nombre.charAt(0).toUpperCase() + nombre.slice(1) +
+      ' debe ser ' + (min === 0 ? 'cero o mayor' : 'mayor que cero') + '.');
+    return v;
+  },
+
+  dinero: function (txt, nombre, permitirCero) {
+    var v = Fmt.parsear(txt);
+    if (!isFinite(v)) throw new Error('Falta ' + nombre + '.');
+    if (v < 0) throw new Error(nombre.charAt(0).toUpperCase() + nombre.slice(1) + ' no puede ser negativo.');
+    if (!permitirCero && v === 0) throw new Error(nombre.charAt(0).toUpperCase() + nombre.slice(1) + ' debe ser mayor que cero.');
+    return v;
+  },
+
+  /** Nota viva bajo la tasa: qué tasa entra al cálculo. */
+  notaTasa: function (cont, st, info, extra) {
+    var txt;
+    try {
+      var t = TasaUI.leer(st, true);
+      var r = M.Tasas.aEfectivaVencida(t, info.clave, info.mesesN);
+      txt = '<b style="color:var(--tasas)">Tasa que entra al cálculo:</b> <span class="cifra">' + Fmt.tasa(r.valor, 4) +
+        '</span> efectiva ' + info.adj + ' vencida' + (r.pasos.length ? ' (se convierte en ' + r.pasos.length +
+        (r.pasos.length === 1 ? ' paso' : ' pasos') + '; el detalle sale con el resultado).' : ', no hace falta convertirla.') +
+        (extra ? ' ' + extra(r.valor) : '');
+    } catch (e) {
+      txt = 'Siempre se calcula con una tasa <b>efectiva vencida</b> del período de las cuotas. Escríbela como te ' +
+        'la den y FinanClic la convierte con la calculadora de tasas.';
+    }
+    TasaUI.nota(cont, txt);
+  },
+
+  bloqueConversion: function (titulo, conv, tasaUsuario, info, idPuente) {
+    return '<div class="bloque"><h4>' + titulo + '</h4>' +
+      '<p style="margin:0 0 6px;font-size:14.5px;color:var(--tinta-2)">Escribiste ' + Fmt.tasa(tasaUsuario.valor, 4) + ' ' +
+      Linea.escapar(M.Tasas.sigla(tasaUsuario)) + '. Las cuotas son cada ' + Linea.escapar(info.uno) +
+      ', así que el cálculo usa la tasa <b>efectiva ' + info.adj + ' vencida</b>: ' + Fmt.tasa(conv.valor, 6) + '.</p>' +
+      TasaUI.pasosHTML(conv) +
+      (idPuente ? '<div class="puente"><span>¿Quieres ver esta conversión en detalle?</span>' +
+        '<button class="btn btn-secundario" type="button" data-puente-c3="' + idPuente + '">Abrirla en la calculadora de tasas</button></div>' : '') +
+      '</div>';
+  },
+
+  enlazarPuente: function (z, id, st, info) {
+    $$('[data-puente-c3="' + id + '"]', z).forEach(function (b) {
+      b.addEventListener('click', function () {
+        Calc.abrirCon(st, { tipo: 'efectiva', periodo: info.clave, mesesN: info.mesesN ? String(info.mesesN) : '7', modalidad: 'vencida' });
+      });
+    });
+  },
+
+  error: function (z, e, titulo) {
+    z.innerHTML = '<div class="error"><strong>' + (titulo || 'No se pudo calcular') + '</strong>' + Linea.escapar(e.message) + '</div>';
+    z.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  },
+
+  /** La misma gráfica de líneas del primer corte, con margen para cifras grandes. */
+  grafica: function (series, opciones) {
+    var h = Edu.grafica(series, opciones);
+    var maxY = 0;
+    series.forEach(function (s) { s.puntos.forEach(function (p) { if (p[1] > maxY) maxY = p[1]; }); });
+    if (maxY < 1e5) return h;
+    var desplazar = 34;
+    return h.replace(/viewBox="0 0 620 260"/, 'viewBox="' + (-desplazar) + ' 0 ' + (620 + desplazar) + ' 260"');
+  },
+
+  /** Barras sencillas en SVG para ver cómo cambian las cuotas. */
+  barras: function (valores, color, etiqueta) {
+    var W = 760, H = 190, mI = 64, mF = 26, mS = 12, n = valores.length;
+    var max = Math.max.apply(null, valores.map(function (v) { return v.total; })) || 1;
+    var ancho = (W - mI - 10) / n;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + C3.esc(etiqueta) + '">';
+    for (var k = 0; k <= 3; k++) {
+      var yv = max * k / 3, y = H - mF - (H - mS - mF) * (yv / max);
+      s += '<line x1="' + mI + '" y1="' + y + '" x2="' + W + '" y2="' + y + '" stroke="#E4E9F2"/>' +
+        '<text x="' + (mI - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10.5" fill="#7A849B" ' +
+        'font-family="ui-monospace,Menlo,monospace">' + Fmt.numero(yv, 0) + '</text>';
+    }
+    valores.forEach(function (v, idx) {
+      var x = mI + idx * ancho, hb = (H - mS - mF) * (v.base / max), he = (H - mS - mF) * ((v.total - v.base) / max);
+      var yb = H - mF - hb;
+      s += '<rect x="' + (x + ancho * 0.12).toFixed(2) + '" y="' + yb.toFixed(2) + '" width="' + Math.max(ancho * 0.76, 0.6).toFixed(2) +
+        '" height="' + hb.toFixed(2) + '" fill="' + color + '" opacity=".85"/>';
+      if (he > 0) s += '<rect x="' + (x + ancho * 0.12).toFixed(2) + '" y="' + (yb - he).toFixed(2) + '" width="' +
+        Math.max(ancho * 0.76, 0.6).toFixed(2) + '" height="' + he.toFixed(2) + '" fill="#B27C10" opacity=".85"/>';
+    });
+    var marcas = [1, Math.ceil(n / 4), Math.ceil(n / 2), Math.ceil(3 * n / 4), n].filter(function (v, i, a) { return a.indexOf(v) === i; });
+    marcas.forEach(function (k) {
+      s += '<text x="' + (mI + (k - 0.5) * ancho) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="#7A849B" ' +
+        'font-family="ui-monospace,Menlo,monospace">' + k + '</text>';
+    });
+    return s + '</svg>';
+  }
+};
+
+/* ------------------------------------------------------------------
+   11.1 SIMULADOR DE GRADIENTES
+   ------------------------------------------------------------------ */
+var Grad = {
+
+  TIPOS: [
+    { id: 'aritmetico', titulo: 'Gradiente aritmético', sub: 'La cuota sube o baja siempre el mismo valor en pesos: A, A + G, A + 2G…' },
+    { id: 'geometrico', titulo: 'Gradiente geométrico', sub: 'La cuota sube o baja siempre el mismo porcentaje: A, A(1 + g), A(1 + g)²…' }
+  ],
+  SENTIDOS: [
+    { id: 'creciente', titulo: 'Creciente', sub: 'El gradiente suma: cada cambio la cuota es mayor.' },
+    { id: 'decreciente', titulo: 'Decreciente', sub: 'El gradiente resta: cada cambio la cuota es menor. Ninguna puede llegar a cero.' }
+  ],
+  CAMBIOS: [
+    ['cuota', 'Con cada cuota (si no se dice otra cosa)'], ['mensual', 'Cada mes'], ['bimestral', 'Cada bimestre'],
+    ['trimestral', 'Cada trimestre'], ['cuatrimestral', 'Cada cuatrimestre'], ['semestral', 'Cada semestre'],
+    ['anual', 'Cada año'], ['cadaN', 'Cada N cuotas (otro número)']
+  ],
+
+  estado: null, iEjemplo: 0, ultimo: null,
+
+  inicial: function () {
+    return { operacion: 'inversion', tipo: 'aritmetico', sentido: 'creciente', moneda: 'COP', periodo: 'mensual',
+      mesesN: '7', n: '', A1: '', G: '', cambio: 'cuota', cadaN: '12',
+      tasa: TasaUI.nueva({ valor: '', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' }),
+      unicos: [], adicionales: [] };
+  },
+
+  textos: function () {
+    var c = Grad.estado.operacion === 'credito';
+    return { cuota: c ? 'cuota' : 'consignación', cuotas: c ? 'cuotas' : 'consignaciones',
+      mismo: c ? 'Pago (cuota inicial, abono)' : 'Aporte extra', contrario: c ? 'Desembolso adicional' : 'Retiro' };
+  },
+
+  info: function () { var E = Grad.estado; return C3.infoPeriodo(E.periodo, E.mesesN); },
+
+  /** Cuántas cuotas hay en cada período del gradiente (m). Lanza Error si no cuadra. */
+  cada: function (info) {
+    var E = Grad.estado;
+    if (E.cambio === 'cuota') return 1;
+    if (E.cambio === 'cadaN') return C3.entero(E.cadaN, 'el número de cuotas entre cada cambio del gradiente', 1);
+    var mg = M.Tasas.periodo(E.cambio).mesesPorPeriodo, mc = info.mesesPorPeriodo;
+    var m = mg / mc;
+    if (Math.abs(m - Math.round(m)) > 1e-9 || Math.round(m) < 1) {
+      throw new Error('Las cuotas son cada ' + info.uno + ' y el gradiente cambia ' + Grad.CAMBIOS.filter(function (c) {
+        return c[0] === E.cambio; })[0][1].toLowerCase() + ': eso no es un número entero de cuotas. Elige otro período ' +
+        'del gradiente o usa "Cada N cuotas".');
+    }
+    return Math.round(m);
+  },
+
+  pintarOpciones: function () {
+    var E = Grad.estado;
+    C3.grupo($('#gr-operacion'), Sim.OPERACIONES, E, 'operacion', Grad.pintarTodo);
+    C3.grupo($('#gr-tipo'), Grad.TIPOS, E, 'tipo', Grad.pintarTodo);
+    C3.grupo($('#gr-sentido'), Grad.SENTIDOS, E, 'sentido', Grad.pintarTodo);
+  },
+
+  pintarCampos: function () {
+    var E = Grad.estado, T = Grad.textos(), arit = E.tipo === 'aritmetico', h = '';
+    h += C3.campoMoneda('gr-moneda', E.moneda);
+    h += C3.campoSelect('gr-periodo', 'periodo', '¿Cada cuánto se paga una ' + T.cuota + '?', C3.opcionesPeriodo(E.periodo),
+      'La tasa se convertirá a este período.');
+    if (TasaUI.esN(E.periodo)) h += C3.campoTexto('gr-mesesN', 'mesesN', '¿Cada cuántos ' + TasaUI.unidadN(E.periodo) + '?', E.mesesN, '7');
+    h += C3.campoTexto('gr-n', 'n', 'Número de ' + T.cuotas + ' (n)', E.n, '24', 'Un número entero mayor que cero.');
+    h += C3.campoDinero('gr-A1', 'A1', 'Valor de la primera ' + T.cuota + ' (A₁)', E.A1, E.moneda);
+    h += arit
+      ? C3.campoDinero('gr-G', 'G', 'Gradiente (G), en pesos', E.G, E.moneda, 'Sin signo: el sentido lo eliges arriba.')
+      : C3.campoTexto('gr-G', 'G', 'Gradiente (g), en porcentaje', E.G, '1,5', 'En porcentaje: 1,5 significa 1,5 %. Sin signo.', '%');
+    h += C3.campoSelect('gr-cambio', 'cambio', '¿Cada cuánto cambia la ' + T.cuota + '?', Grad.CAMBIOS.map(function (c) {
+      return '<option value="' + c[0] + '"' + (E.cambio === c[0] ? ' selected' : '') + '>' + c[1] + '</option>'; }).join(''),
+      'Si el enunciado no lo dice, el gradiente cambia con cada cuota.');
+    if (E.cambio === 'cadaN') h += C3.campoTexto('gr-cadaN', 'cadaN', '¿Cada cuántas ' + T.cuotas + '?', E.cadaN, '12');
+    h += '<div class="nota-regimen" id="gr-nota-cambio"></div>';
+    var z = $('#gr-campos');
+    z.innerHTML = h;
+    C3.enlazar(z, E, Grad.pintarTodo, function () { Grad.vista(); });
+    Grad.notaCambio();
+  },
+
+  notaCambio: function () {
+    var z = $('#gr-nota-cambio'); if (!z) return;
+    var E = Grad.estado, T = Grad.textos();
+    try {
+      var info = Grad.info(), m = Grad.cada(info);
+      var g = E.tipo === 'aritmetico' ? 'G' : 'g';
+      z.innerHTML = m === 1
+        ? '<b>El gradiente cambia con cada ' + T.cuota + '.</b> La ' + T.cuota + ' 2 ya tiene un ' + g + ', la 3 tiene dos, y así.'
+        : '<b>El gradiente cambia cada ' + m + ' ' + T.cuotas + '.</b> Las ' + T.cuotas + ' 1 a ' + m + ' son iguales a A₁; ' +
+          'el primer cambio es en la ' + T.cuota + ' ' + (m + 1) + ', el segundo en la ' + (2 * m + 1) + ', y así. ' +
+          (E.tipo === 'geometrico' ? 'La tasa que se compara con g es la efectiva de ese período de ' + m + ' ' + T.cuotas + '.' : '');
+      z.classList.remove('oculto');
+    } catch (e) { z.innerHTML = '<b>Revisa el período del gradiente.</b> ' + Linea.escapar(e.message); }
+  },
+
+  pintarTasa: function () {
+    TasaUI.render($('#gr-tasa'), Grad.estado.tasa, { titulo: 'La tasa que te dan', idp: 'grt', onCambio: Grad.vista, nota: '' });
+    Grad.vista();
+  },
+
+  vista: function () {
+    Grad.notaCambio();
+    var info; try { info = Grad.info(); } catch (e) { return; }
+    C3.notaTasa($('#gr-tasa'), Grad.estado.tasa, info, function (i) {
+      if (Grad.estado.tipo !== 'geometrico') return '';
+      try {
+        var m = Grad.cada(info); if (m === 1) return 'En el geométrico esta tasa debe ser mayor que g.';
+        return 'Tasa del período del gradiente (cada ' + m + ' cuotas): <span class="cifra">' + Fmt.tasa(Math.pow(1 + i, m) - 1, 4) +
+          '</span>, que debe ser mayor que g.';
+      } catch (e) { return ''; }
+    });
+  },
+
+  /* ---- pagos únicos y valores adicionales ---- */
+  pintarExtras: function () {
+    var E = Grad.estado, T = Grad.textos(), mon = Fmt.MONEDAS[E.moneda];
+    var h = '<p class="titulo-extra">Pagos únicos</p><p class="pista" style="margin:0 0 12px">Un pago que ocurre una sola vez ' +
+      'en cualquier momento (0 es hoy): una cuota inicial, una prima. Se lleva aparte al momento del cálculo con interés compuesto.</p>';
+    if (!E.unicos.length) h += '<div class="vacio-adic">Sin pagos únicos.</div>';
+    E.unicos.forEach(function (u, k) {
+      h += '<div class="fila-extra" data-k="' + k + '"><span class="flujo-num">' + (k + 1) + '</span>' +
+        '<div class="campo"><label>Valor</label><div class="con-simbolo"><span class="simbolo">' + mon + '</span>' +
+        '<input type="text" inputmode="decimal" class="control" data-u="valor" data-dinero="1" value="' + C3.esc(u.valor) + '" placeholder="1.000.000"></div></div>' +
+        '<div class="campo"><label>Período</label><input type="text" inputmode="decimal" class="control" data-u="periodo" value="' +
+        C3.esc(u.periodo) + '" placeholder="0"></div>' +
+        '<div class="campo"><label>Tipo</label><select class="control" data-u="sentido">' +
+        '<option value="mismo"' + (u.sentido !== 'contrario' ? ' selected' : '') + '>' + T.mismo + '</option>' +
+        '<option value="contrario"' + (u.sentido === 'contrario' ? ' selected' : '') + '>' + T.contrario + '</option></select></div>' +
+        '<button class="quitar" type="button" data-quitar-u="' + k + '" aria-label="Quitar el pago único ' + (k + 1) + '">×</button></div>';
+    });
+    h += '<button class="btn btn-suave" type="button" id="gr-agregar-u">+ Agregar pago único</button>';
+    $('#gr-unicos').innerHTML = h;
+
+    var h2 = '<p class="titulo-extra">Valores adicionales constantes</p><p class="pista" style="margin:0 0 12px">Un valor fijo que ' +
+      'se suma cada cierto número de ' + T.cuotas + ' y <b>no crece con el gradiente</b>. Ejemplo: $ 100.000 adicionales cada dos ' +
+      'cuotas trimestrales (se pagan con las cuotas 2, 4, 6…).</p>';
+    if (!E.adicionales.length) h2 += '<div class="vacio-adic">Sin valores adicionales.</div>';
+    E.adicionales.forEach(function (a, k) {
+      h2 += '<div class="fila-extra tres" data-k="' + k + '"><span class="flujo-num">' + (k + 1) + '</span>' +
+        '<div class="campo"><label>Valor</label><div class="con-simbolo"><span class="simbolo">' + mon + '</span>' +
+        '<input type="text" inputmode="decimal" class="control" data-a="valor" data-dinero="1" value="' + C3.esc(a.valor) + '" placeholder="100.000"></div></div>' +
+        '<div class="campo"><label>Cada cuántas ' + T.cuotas + '</label><input type="text" inputmode="numeric" class="control" data-a="cada" value="' +
+        C3.esc(a.cada) + '" placeholder="2"></div>' +
+        '<button class="quitar" type="button" data-quitar-a="' + k + '" aria-label="Quitar el valor adicional ' + (k + 1) + '">×</button></div>';
+    });
+    h2 += '<button class="btn btn-suave" type="button" id="gr-agregar-a">+ Agregar valor adicional</button>';
+    $('#gr-adicionales').innerHTML = h2;
+
+    [['#gr-unicos', 'u', E.unicos], ['#gr-adicionales', 'a', E.adicionales]].forEach(function (g) {
+      $$('[data-' + g[1] + ']', $(g[0])).forEach(function (n) {
+        var k = +n.closest('.fila-extra').dataset.k;
+        n.addEventListener(n.tagName === 'SELECT' ? 'change' : 'input', function () { g[2][k][n.dataset[g[1]]] = n.value; });
+        if (n.dataset.dinero) n.addEventListener('blur', function () { Fmt.normalizarCampo(n); g[2][k][n.dataset[g[1]]] = n.value; });
+      });
+    });
+    $$('[data-quitar-u]').forEach(function (b) { b.addEventListener('click', function () { E.unicos.splice(+b.dataset.quitarU, 1); Grad.pintarExtras(); }); });
+    $$('[data-quitar-a]').forEach(function (b) { b.addEventListener('click', function () { E.adicionales.splice(+b.dataset.quitarA, 1); Grad.pintarExtras(); }); });
+    $('#gr-agregar-u').addEventListener('click', function () { E.unicos.push({ valor: '', periodo: '0', sentido: 'mismo' }); Grad.pintarExtras(); });
+    $('#gr-agregar-a').addEventListener('click', function () { E.adicionales.push({ valor: '', cada: '2' }); Grad.pintarExtras(); });
+  },
+
+  pintarTodo: function () { Grad.pintarOpciones(); Grad.pintarCampos(); Grad.pintarTasa(); Grad.pintarExtras(); },
+
+  leer: function () {
+    var E = Grad.estado, T = Grad.textos();
+    var info = Grad.info();
+    var n = C3.entero(E.n, 'el número de ' + T.cuotas, 1);
+    var A1 = C3.dinero(E.A1, 'el valor de la primera ' + T.cuota);
+    var Gtxt = Fmt.parsear(E.G);
+    if (!isFinite(Gtxt)) throw new Error('Falta el valor del gradiente. Si la cuota no cambia, escribe 0 (sería una anualidad).');
+    if (Gtxt < 0) throw new Error('Escribe el gradiente sin signo. Si la cuota baja, elige "Decreciente".');
+    var G = E.tipo === 'geometrico' ? Gtxt / 100 : Gtxt;
+    var m = Grad.cada(info);
+    var t = TasaUI.leer(E.tasa, true);
+    var conv = M.Tasas.aEfectivaVencida(t, info.clave, info.mesesN);
+    var unicos = E.unicos.map(function (u, k) {
+      var et = 'del pago único ' + (k + 1);
+      var p = Fmt.parsear(u.periodo); if (!isFinite(p)) throw new Error('Falta el período ' + et + '.');
+      var v = Fmt.parsear(u.valor); if (!isFinite(v)) throw new Error('Falta el valor ' + et + '.');
+      return { periodo: p, monto: v, sentido: u.sentido };
+    });
+    var adic = E.adicionales.map(function (a, k) {
+      var et = 'del valor adicional ' + (k + 1);
+      var v = Fmt.parsear(a.valor); if (!isFinite(v)) throw new Error('Falta el valor ' + et + '.');
+      var c = Fmt.parsear(a.cada); if (!isFinite(c)) throw new Error('Falta cada cuántas cuotas se paga el valor adicional ' + (k + 1) + '.');
+      return { monto: v, cada: c };
+    });
+    return { cfg: { tipo: E.tipo, sentido: E.sentido, A1: A1, G: G, n: n, i: conv.valor, cada: m, pagosUnicos: unicos, adicionales: adic },
+             conv: conv, info: info, tasaUsuario: t };
+  },
+
+  calcular: function () {
+    var z = $('#gr-resultado');
+    try {
+      var l = Grad.leer();
+      var r = M.Gradientes.calcular(l.cfg);
+      Grad.ultimo = { r: r, l: l };
+      z.innerHTML = Grad.resultadoHTML(r, l);
+      C3.enlazarPuente(z, 'gr', Grad.estado.tasa, l.info);
+      z.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (e) { C3.error(z, e, 'No se calcula'); }
+  },
+
+  resultadoHTML: function (r, l) {
+    var E = Grad.estado, mon = E.moneda, T = Grad.textos(), credito = E.operacion === 'credito';
+    var d = function (v) { return Fmt.dinero(v, mon); };
+    var arit = r.tipo === 'aritmetico', u = l.info.uno, ip = l.info.adj;
+    var gTxt = arit ? d(r.G) : Fmt.tasa(r.G, 4);
+    var sentidoTxt = r.sentido === 'creciente' ? 'creciente' : 'decreciente';
+    var h = '<div class="resultado-principal ' + (credito ? 'credito' : 'inversion') + '">' +
+      '<p class="rotulo">Gradiente ' + (arit ? 'aritmético' : 'geométrico') + ' ' + sentidoTxt + ' · ' + (credito ? 'crédito' : 'inversión') + '</p>' +
+      '<div class="doble-cifra"><div><p class="rotulo">Valor presente (hoy)</p><div class="cifra-grande">' + d(r.vp) + '</div></div>' +
+      '<div><p class="rotulo">Valor futuro (período ' + r.n + ')</p><div class="cifra-grande">' + d(r.vf) + '</div></div></div>' +
+      '<p class="nota">' + r.n + ' ' + T.cuotas + ' vencidas cada ' + u + ', la primera de ' + d(r.A1) + ', que ' +
+      (r.sentido === 'creciente' ? 'suben ' : 'bajan ') + gTxt + (r.m === 1 ? ' con cada ' + T.cuota : ' cada ' + r.m + ' ' + T.cuotas) +
+      ', con una tasa del ' + Fmt.tasa(r.i, 4) + ' efectiva ' + ip + ' vencida.</p></div>';
+
+    h += '<div class="trio">' +
+      '<div class="magnitud vf"><span class="simbolo-mag">A₁</span><p class="que-es">Primera ' + T.cuota + '</p><div class="valor">' + d(r.A1) + '</div></div>' +
+      '<div class="magnitud i-may"><span class="simbolo-mag">Aₙ</span><p class="que-es">Última ' + T.cuota + ' (sin adicionales)</p><div class="valor">' + d(r.ultimaCuota) + '</div></div>' +
+      '<div class="magnitud i-min"><span class="simbolo-mag">Σ</span><p class="que-es">Total pagado en pesos de cada momento</p><div class="valor">' + d(r.totalNominal) + '</div></div></div>';
+
+    h += '<dl class="detalle-lista">' +
+      '<div><dt>Tasa del período de la cuota</dt><dd>' + Fmt.tasa(r.i, 4) + '</dd></div>' +
+      (r.m > 1 ? '<div><dt>Tasa del período del gradiente</dt><dd>' + Fmt.tasa(r.iG, 4) + '</dd></div>' : '') +
+      '<div><dt>Gradiente</dt><dd>' + (r.sentido === 'creciente' ? '+' : '−') + ' ' + gTxt + '</dd></div>' +
+      '<div><dt>Cambia cada</dt><dd>' + r.m + ' ' + (r.m === 1 ? T.cuota : T.cuotas) + '</dd></div>' +
+      '<div><dt>Primer cambio</dt><dd style="font-family:var(--texto)">' + (r.n > r.m ? T.cuota.charAt(0).toUpperCase() + T.cuota.slice(1) + ' ' + (r.m + 1) : 'Ninguno') + '</dd></div>' +
+      (r.unicos.length ? '<div><dt>Pagos únicos (VP)</dt><dd>' + d(r.vpUnicos) + '</dd></div>' : '') +
+      '</dl>';
+
+    h += C3.bloqueConversion('La tasa que entra al cálculo', l.conv, l.tasaUsuario, l.info, 'gr');
+
+    // método y fórmula
+    var f = r.filas, pasos = [];
+    pasos.push('i = ' + Fmt.tasa(r.i, 6) + ' efectiva ' + ip + ' vencida · n = ' + r.n + (r.m > 1 ? ' · el gradiente cambia cada ' + r.m + ' cuotas' : ''));
+    var ej = (r.m === 1 ? [0, 1, 2] : [0, r.m, 2 * r.m]).filter(function (k) { return k < r.n; });
+    ej.forEach(function (k) {
+      var c = f[k];
+      pasos.push(T.cuota.charAt(0).toUpperCase() + T.cuota.slice(1) + ' ' + c.k + ' = ' +
+        (arit ? Fmt.numero(r.A1) + (c.escalon ? (r.sentido === 'creciente' ? ' + ' : ' − ') + c.escalon + ' × ' + Fmt.numero(r.G) : '')
+          : Fmt.numero(r.A1) + (c.escalon ? ' × (1 ' + (r.sentido === 'creciente' ? '+ ' : '− ') + Fmt.tasa(r.G, 4) + ')^' + c.escalon : '')) +
+        (c.extra ? ' + ' + Fmt.numero(c.extra) + ' adicional' : '') + ' = ' + Fmt.numero(c.total) +
+        '  →  a hoy: ' + Fmt.numero(c.total) + ' ÷ (1 + i)^' + c.k + ' = ' + Fmt.numero(c.vp));
+    });
+    if (r.m > 1) pasos.push('Las ' + T.cuotas + ' entre cambios son iguales: de la 1 a la ' + Math.min(r.m, r.n) + ' valen ' + Fmt.numero(f[0].total) + ', y así.');
+    if (r.n > 3) pasos.push('… y así con las ' + r.n + ' ' + T.cuotas + ' (la tabla de abajo las muestra todas).');
+    pasos.push('VP de las ' + T.cuotas + ' = Σ cuota_k ÷ (1 + i)^k = ' + Fmt.numero(r.vpCuotas));
+    r.unicos.forEach(function (p, k) {
+      pasos.push((p.signo > 0 ? '+ ' : '− ') + 'Pago único ' + (k + 1) + ' (período ' + Fmt.periodos(p.periodo) + '): ' + Fmt.numero(p.monto) +
+        ' ÷ (1 + i)^' + Fmt.periodos(p.periodo) + ' = ' + Fmt.numero(Math.abs(p.vp)));
+    });
+    pasos.push('VP = ' + Fmt.numero(r.vp) + '   ·   VF = VP × (1 + i)^' + r.n + ' = ' + Fmt.numero(r.vf));
+    var formula = arit
+      ? 'VP = Σ [A₁ ' + (r.sentido === 'creciente' ? '+' : '−') + ' G·e(k)] ÷ (1 + i)^k     VF = Σ [A₁ ' + (r.sentido === 'creciente' ? '+' : '−') + ' G·e(k)] · (1 + i)^(n − k)'
+      : 'VP = Σ A₁(1 ' + (r.sentido === 'creciente' ? '+' : '−') + ' g)^e(k) ÷ (1 + i)^k     VF = Σ A₁(1 ' + (r.sentido === 'creciente' ? '+' : '−') + ' g)^e(k) · (1 + i)^(n − k)';
+    h += '<div class="bloque"><h4>Cómo se calcula</h4><div class="formula-caja">' + formula + '</div>' +
+      '<p style="font-size:14px;color:var(--tinta-2);margin:12px 0 0">e(k) es cuántas veces ha cambiado la cuota cuando llega la cuota k: ' +
+      (r.m === 1 ? 'e(k) = k − 1.' : 'e(k) = parte entera de (k − 1) ÷ ' + r.m + '.') + ' Cada ' + T.cuota + ' se trae a hoy (o se lleva al ' +
+      'final) con <b>interés compuesto</b>, como un flujo del primer corte, y se suman. Es lo mismo que hace el Excel de clase.</p>' +
+      '<h4 style="margin-top:18px">Pasos del cálculo</h4><ol class="pasos">' +
+      pasos.map(function (p) { return '<li>' + Linea.escapar(p) + '</li>'; }).join('') + '</ol>';
+    if (r.formula) {
+      var fv = arit
+        ? 'VP = A₁ · [1 − (1 + i)^−n] / i ' + (r.sentido === 'creciente' ? '+' : '−') + ' (G / i) · { [1 − (1 + i)^−n] / i − n · (1 + i)^−n }'
+        : 'VP = A₁ · [1 − ((1 ' + (r.sentido === 'creciente' ? '+' : '−') + ' g) / (1 + i))^n] / (i ' + (r.sentido === 'creciente' ? '−' : '+') + ' g)';
+      h += '<h4 style="margin-top:18px">Comprobación con la fórmula cerrada</h4><div class="formula-caja">' + fv + '</div>' +
+        '<p style="font-size:14px;color:var(--tinta-2);margin:10px 0 0">Con la fórmula: VP = <b class="cifra">' + Fmt.numero(r.formula.vp) +
+        '</b>. Con la suma cuota por cuota: <b class="cifra">' + Fmt.numero(r.vpCuotas) + '</b>. Diferencia: ' +
+        Fmt.numero(Math.abs(r.formula.vp - r.vpCuotas), 6) + '. Son el mismo cálculo.</p>';
+    }
+    h += '</div>';
+
+    // gráfica
+    h += '<div class="bloque"><h4>Así cambian las ' + T.cuotas + '</h4>' +
+      '<div class="lienzo-linea" style="margin:0">' + C3.barras(r.filas, credito ? '#B3341F' : '#0B7A6B', 'Valor de cada cuota') +
+      '<div class="leyenda"><span><i class="punto" style="background:' + (credito ? '#B3341F' : '#0B7A6B') + '"></i>' +
+      T.cuota.charAt(0).toUpperCase() + T.cuota.slice(1) + ' con gradiente</span>' +
+      (r.adicionales.length ? '<span><i class="punto" style="background:#B27C10"></i>Valor adicional constante</span>' : '') +
+      '<span>Eje horizontal: número de la ' + T.cuota + '</span></div></div></div>';
+
+    // tabla
+    h += '<div class="bloque"><h4>Cada ' + T.cuota + ' llevada al momento del cálculo</h4><div class="tabla-amort-caja"><table class="tabla-amort"><thead><tr>' +
+      '<th>' + T.cuota.charAt(0).toUpperCase() + T.cuota.slice(1) + '</th><th>Con gradiente</th>' + (r.adicionales.length ? '<th>Adicional</th>' : '') +
+      '<th>Total</th><th>Factor a hoy</th><th>Valor hoy</th><th>Valor en ' + r.n + '</th></tr></thead><tbody>' +
+      r.filas.map(function (c) {
+        return '<tr><td>' + c.k + (c.k > 1 && c.escalon !== r.filas[c.k - 2].escalon ? '<span class="marca-ev c">cambia</span>' : '') + '</td><td>' +
+          Fmt.numero(c.base) + '</td>' + (r.adicionales.length ? '<td>' + (c.extra ? Fmt.numero(c.extra) : '—') + '</td>' : '') +
+          '<td>' + Fmt.numero(c.total) + '</td><td>' + Fmt.numero(Math.pow(1 + r.i, -c.k), 6) + '</td><td>' + Fmt.numero(c.vp) +
+          '</td><td>' + Fmt.numero(c.vf) + '</td></tr>';
+      }).join('') +
+      '<tr class="total"><td>Total</td><td></td>' + (r.adicionales.length ? '<td></td>' : '') + '<td>' + Fmt.numero(r.totalNominal - r.unicos.reduce(function (s, p) { return s + p.signo * p.monto; }, 0)) +
+      '</td><td></td><td>' + Fmt.numero(r.vpCuotas) + '</td><td>' + Fmt.numero(r.vfCuotas) + '</td></tr></tbody></table></div>' +
+      (r.unicos.length ? '<h4 style="margin-top:18px">Pagos únicos</h4><table class="tabla"><thead><tr><th>#</th><th>Período</th><th>Tipo</th>' +
+        '<th class="num">Valor</th><th class="num">Valor hoy</th><th class="num">Valor en ' + r.n + '</th></tr></thead><tbody>' +
+        r.unicos.map(function (p, k) {
+          return '<tr><td>' + (k + 1) + '</td><td>' + Fmt.periodos(p.periodo) + '</td><td style="font-family:var(--texto)">' +
+            (p.signo > 0 ? T.mismo : T.contrario) + '</td><td class="num">' + Fmt.numero(p.monto) + '</td><td class="num">' +
+            Fmt.numero(p.vp) + '</td><td class="num">' + Fmt.numero(p.vf) + '</td></tr>';
+        }).join('') + '</tbody></table>' : '') + '</div>';
+
+    // comparación con la anualidad
+    try {
+      var anu = M.Anualidades.vp(r.A1, r.i, r.n, 'vencida');
+      h += '<div class="conexion c3"><b>Conexión con el segundo corte: una anualidad es un gradiente igual a cero</b><p>Si las ' +
+        r.n + ' ' + T.cuotas + ' fueran todas de ' + d(r.A1) + ' (gradiente 0), sería una anualidad vencida con VP = ' + d(anu) +
+        '. El gradiente ' + sentidoTxt + ' ' + (r.vpCuotas >= anu ? 'suma' : 'resta') + ' ' + d(Math.abs(r.vpCuotas - anu)) +
+        ' a ese valor presente.</p></div>';
+    } catch (e) { /* sin comparación */ }
+
+    h += '<div class="significado"><h4>¿Qué significa este resultado?</h4><p>' + (credito
+      ? 'Pagar estas ' + r.n + ' ' + T.cuotas + ' equivale a recibir hoy <strong>' + d(r.vp) + '</strong>: ese es el valor del crédito o del bien ' +
+        'que cubren. Medido al final, todo equivale a <strong>' + d(r.vf) + '</strong>. ' + (r.sentido === 'creciente'
+          ? 'Una cuota que crece alivia el bolsillo al inicio, pero como se paga más tarde, se pagan más intereses.'
+          : 'Una cuota que baja pesa más al inicio, pero como se paga antes, se pagan menos intereses.')
+      : 'Si haces estos ' + r.n + ' aportes, al final tendrás <strong>' + d(r.vf) + '</strong>. Hoy esa serie vale <strong>' + d(r.vp) +
+        '</strong>. ' + (r.sentido === 'creciente' && r.tipo === 'geometrico' ? 'Un aporte que sube un porcentaje fijo (por ejemplo, con la ' +
+        'inflación) mantiene su poder de compra: el ahorro no pierde valor con el tiempo.' : 'De tu bolsillo salen ' + d(r.totalNominal) +
+        '; la diferencia la pone el interés compuesto.')) + '</p></div>';
+    return h;
+  },
+
+  EJEMPLOS: [
+    { nombre: 'Taller Ex1: ahorro mensual de 520.000 que sube 2,5 % cada año, 20 años, 6,95 % EA',
+      e: { operacion: 'inversion', tipo: 'geometrico', sentido: 'creciente', periodo: 'mensual', n: '240', A1: '520.000', G: '2,5',
+        cambio: 'anual', tasa: { valor: '6,95', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' } } },
+    { nombre: 'Clase: crédito con cuotas trimestrales de 800.000 que suben 30.000, 5 años, 17,85 % EA',
+      e: { operacion: 'credito', tipo: 'aritmetico', sentido: 'creciente', periodo: 'trimestral', n: '20', A1: '800.000', G: '30.000',
+        cambio: 'cuota', tasa: { valor: '17,85', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' } } },
+    { nombre: 'Taller EX4: 780.000 trimestrales que suben 1,4 %, más 115.000 cada 6 meses, 15 años, 9,88 % EA',
+      e: { operacion: 'inversion', tipo: 'geometrico', sentido: 'creciente', periodo: 'trimestral', n: '60', A1: '780.000', G: '1,4',
+        cambio: 'cuota', tasa: { valor: '9,88', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' },
+        adicionales: [{ valor: '115.000', cada: '2' }] } },
+    { nombre: 'Taller eX3: cuota inicial de 33.000.000 y cuotas mensuales de 2.360.000 que suben 4.500, 27 años, 18,59 % EA',
+      e: { operacion: 'credito', tipo: 'aritmetico', sentido: 'creciente', periodo: 'mensual', n: '324', A1: '2.360.000', G: '4.500',
+        cambio: 'cuota', tasa: { valor: '18,59', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' },
+        unicos: [{ valor: '33.000.000', periodo: '0', sentido: 'mismo' }] } },
+    { nombre: 'Clase: cuota mensual de 1.000.000 que baja 80.000, 12 meses, 16,2 % EA',
+      e: { operacion: 'credito', tipo: 'aritmetico', sentido: 'decreciente', periodo: 'mensual', n: '12', A1: '1.000.000', G: '80.000',
+        cambio: 'cuota', tasa: { valor: '16,2', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' } } }
+  ],
+
+  cargarEjemplo: function () {
+    var ej = Grad.EJEMPLOS[Grad.iEjemplo % Grad.EJEMPLOS.length]; Grad.iEjemplo++;
+    var E = Grad.inicial();
+    for (var k in ej.e) {
+      if (k === 'tasa') E.tasa = TasaUI.nueva(ej.e.tasa);
+      else if (k === 'unicos' || k === 'adicionales') E[k] = ej.e[k].map(function (x) { var y = {}; for (var p in x) y[p] = x[p]; return y; });
+      else E[k] = ej.e[k];
+    }
+    Grad.estado = E; Grad.pintarTodo(); Grad.calcular();
+  },
+
+  iniciar: function () {
+    Grad.estado = Grad.inicial(); Grad.pintarTodo();
+    $('#gr-calcular').addEventListener('click', Grad.calcular);
+    $('#gr-ejemplo').addEventListener('click', Grad.cargarEjemplo);
+    $('#gr-limpiar').addEventListener('click', function () { Grad.estado = Grad.inicial(); Grad.pintarTodo(); $('#gr-resultado').innerHTML = ''; });
+  }
+};
+
+/* ------------------------------------------------------------------
+   11.2 SIMULADOR DE PERPETUIDADES
+   ------------------------------------------------------------------ */
+var Perp = {
+
+  TIPOS: [
+    { id: 'constante', titulo: 'Constante', sub: 'Todos los pagos son iguales, para siempre. VP = A / i' },
+    { id: 'aritmetico', titulo: 'Con gradiente aritmético', sub: 'Cada pago sube un valor fijo en pesos. VP = A / i + G / i²' },
+    { id: 'geometrico', titulo: 'Con gradiente geométrico', sub: 'Cada pago sube un porcentaje fijo. VP = A / (i − g), con i > g' }
+  ],
+
+  estado: null, iEjemplo: 0,
+
+  inicial: function () {
+    return { operacion: 'inversion', tipo: 'constante', moneda: 'COP', periodo: 'mensual', mesesN: '7', A: '', G: '',
+      cambio: 'cuota', cadaN: '2', tasa: TasaUI.nueva({ valor: '', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' }) };
+  },
+
+  info: function () { var E = Perp.estado; return C3.infoPeriodo(E.periodo, E.mesesN); },
+
+  cada: function (info) {
+    var E = Perp.estado;
+    if (E.tipo === 'constante' || E.cambio === 'cuota') return 1;
+    if (E.cambio === 'cadaN') return C3.entero(E.cadaN, 'el número de pagos entre cada cambio del gradiente', 1);
+    var m = M.Tasas.periodo(E.cambio).mesesPorPeriodo / info.mesesPorPeriodo;
+    if (Math.abs(m - Math.round(m)) > 1e-9 || Math.round(m) < 1) {
+      throw new Error('Los pagos son cada ' + info.uno + ' y el gradiente se aplica ' + Grad.CAMBIOS.filter(function (c) {
+        return c[0] === E.cambio; })[0][1].toLowerCase() + ': no es un número entero de pagos. Usa "Cada N cuotas".');
+    }
+    return Math.round(m);
+  },
+
+  pintarTodo: function () {
+    var E = Perp.estado;
+    C3.grupo($('#pe-operacion'), Sim.OPERACIONES, E, 'operacion', Perp.pintarTodo);
+    C3.grupo($('#pe-tipo'), Perp.TIPOS, E, 'tipo', Perp.pintarTodo);
+    var cred = E.operacion === 'credito', h = '';
+    h += C3.campoMoneda('pe-moneda', E.moneda);
+    h += C3.campoSelect('pe-periodo', 'periodo', '¿Cada cuánto es cada pago?', C3.opcionesPeriodo(E.periodo), 'La tasa se convertirá a este período.');
+    if (TasaUI.esN(E.periodo)) h += C3.campoTexto('pe-mesesN', 'mesesN', '¿Cada cuántos ' + TasaUI.unidadN(E.periodo) + '?', E.mesesN, '7');
+    h += C3.campoDinero('pe-A', 'A', cred ? 'Pago periódico (A)' : 'Pago o renta que se recibe (A)', E.A, E.moneda,
+      E.tipo === 'constante' ? 'El mismo valor en todos los períodos.' : 'El primer pago. Los siguientes crecen con el gradiente.');
+    if (E.tipo === 'aritmetico') h += C3.campoDinero('pe-G', 'G', 'Gradiente (G), en pesos', E.G, E.moneda, 'Siempre positivo.');
+    if (E.tipo === 'geometrico') h += C3.campoTexto('pe-G', 'G', 'Gradiente (g), en porcentaje', E.G, '0,72', 'Siempre positivo y menor que la tasa.', '%');
+    if (E.tipo !== 'constante') {
+      h += C3.campoSelect('pe-cambio', 'cambio', '¿Cada cuánto se aplica el gradiente?', Grad.CAMBIOS.map(function (c) {
+        return '<option value="' + c[0] + '"' + (E.cambio === c[0] ? ' selected' : '') + '>' + c[1] + '</option>'; }).join(''),
+        'Ejemplo: pago bimestral con gradiente cada 4 meses.');
+      if (E.cambio === 'cadaN') h += C3.campoTexto('pe-cadaN', 'cadaN', '¿Cada cuántos pagos?', E.cadaN, '2');
+    }
+    var z = $('#pe-campos'); z.innerHTML = h;
+    C3.enlazar(z, E, Perp.pintarTodo, function () { Perp.vista(); });
+    TasaUI.render($('#pe-tasa'), E.tasa, { titulo: 'La tasa que te dan', idp: 'pet', onCambio: Perp.vista, nota: '' });
+    Perp.vista();
+  },
+
+  vista: function () {
+    var info; try { info = Perp.info(); } catch (e) { return; }
+    C3.notaTasa($('#pe-tasa'), Perp.estado.tasa, info, function (i) {
+      if (Perp.estado.tipo !== 'geometrico') return '';
+      try { var m = Perp.cada(info); return m === 1 ? 'Debe ser mayor que g.' : 'Tasa del período del gradiente (cada ' + m + ' pagos): <span class="cifra">' +
+        Fmt.tasa(Math.pow(1 + i, m) - 1, 4) + '</span>, que debe ser mayor que g.'; } catch (e) { return ''; }
+    });
+  },
+
+  calcular: function () {
+    var z = $('#pe-resultado'), E = Perp.estado;
+    try {
+      var info = Perp.info();
+      var A = C3.dinero(E.A, 'el valor del pago');
+      var G = 0;
+      if (E.tipo !== 'constante') {
+        G = Fmt.parsear(E.G);
+        if (!isFinite(G)) throw new Error('Falta el valor del gradiente.');
+        if (G < 0) throw new Error('El gradiente de una perpetuidad siempre es positivo: la herramienta no acepta gradientes negativos.');
+        if (E.tipo === 'geometrico') G = G / 100;
+      }
+      var m = Perp.cada(info);
+      var t = TasaUI.leer(E.tasa, true);
+      var conv = M.Tasas.aEfectivaVencida(t, info.clave, info.mesesN);
+      var r = M.Perpetuidades.calcular({ tipo: E.tipo, A: A, G: G, i: conv.valor, cada: m });
+      z.innerHTML = Perp.resultadoHTML(r, { conv: conv, info: info, tasaUsuario: t });
+      C3.enlazarPuente(z, 'pe', E.tasa, info);
+      z.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (e) { C3.error(z, e, 'No se calcula'); }
+  },
+
+  resultadoHTML: function (r, l) {
+    var E = Perp.estado, mon = E.moneda, cred = E.operacion === 'credito';
+    var d = function (v) { return Fmt.dinero(v, mon); }, n6 = function (x) { return Fmt.numero(x, 6); };
+    var u = l.info.uno, nombre = { constante: 'constante', aritmetico: 'con gradiente aritmético', geometrico: 'con gradiente geométrico' }[r.tipo];
+    var h = '<div class="resultado-principal ' + (cred ? 'credito' : 'inversion') + '"><p class="rotulo">Valor presente · perpetuidad ' +
+      nombre + ' · ' + (cred ? 'crédito' : 'inversión') + '</p><div class="cifra-grande">' + d(r.vp) + '</div>' +
+      '<p class="nota">Pagos vencidos cada ' + u + ' desde ' + d(r.A) + (r.tipo === 'aritmetico' ? ', que suben ' + d(r.G) : '') +
+      (r.tipo === 'geometrico' ? ', que suben ' + Fmt.tasa(r.G, 4) : '') + (r.tipo !== 'constante' ? (r.m === 1 ? ' con cada pago' : ' cada ' + r.m + ' pagos') : '') +
+      ', para siempre, con una tasa del ' + Fmt.tasa(r.i, 4) + ' efectiva ' + l.info.adj + ' vencida.</p>' +
+      '<p class="nota"><b>Valor futuro: no existe.</b> Los pagos nunca terminan, así que no hay un último período donde medirlo.</p></div>';
+
+    h += C3.bloqueConversion('La tasa que entra al cálculo', l.conv, l.tasaUsuario, l.info, 'pe');
+
+    var f, pasos = ['i = ' + Fmt.tasa(r.i, 6) + ' efectiva ' + l.info.adj + ' vencida'];
+    if (r.tipo === 'constante') {
+      f = 'VP = A / i';
+      pasos.push('VP = ' + Fmt.numero(r.A) + ' ÷ ' + n6(r.i) + ' = ' + Fmt.numero(r.vp));
+    } else if (r.tipo === 'aritmetico') {
+      if (r.m === 1) {
+        f = 'VP = A / i + G / i²';
+        pasos.push('A / i = ' + Fmt.numero(r.A) + ' ÷ ' + n6(r.i) + ' = ' + Fmt.numero(r.partes.cuotas));
+        pasos.push('G / i² = ' + Fmt.numero(r.G) + ' ÷ ' + n6(r.i) + '² = ' + Fmt.numero(r.partes.gradiente));
+      } else {
+        f = 'VP = A / i + G / (i · J),   con J = (1 + i)^m − 1';
+        pasos.push('El gradiente se aplica cada m = ' + r.m + ' pagos. J = (1 + ' + n6(r.i) + ')^' + r.m + ' − 1 = ' + Fmt.tasa(r.J, 6) + ' (efectiva del período del gradiente)');
+        pasos.push('A / i = ' + Fmt.numero(r.A) + ' ÷ ' + n6(r.i) + ' = ' + Fmt.numero(r.partes.cuotas));
+        pasos.push('G / (i · J) = ' + Fmt.numero(r.G) + ' ÷ (' + n6(r.i) + ' × ' + n6(r.J) + ') = ' + Fmt.numero(r.partes.gradiente));
+      }
+      pasos.push('VP = ' + Fmt.numero(r.partes.cuotas) + ' + ' + Fmt.numero(r.partes.gradiente) + ' = ' + Fmt.numero(r.vp));
+    } else {
+      if (r.m === 1) {
+        f = 'VP = A / (i − g),   con i > g';
+        pasos.push('Condición: i = ' + Fmt.tasa(r.i, 4) + ' > g = ' + Fmt.tasa(r.G, 4) + '  ✓');
+        pasos.push('VP = ' + Fmt.numero(r.A) + ' ÷ (' + n6(r.i) + ' − ' + n6(r.G) + ') = ' + Fmt.numero(r.vp));
+      } else {
+        f = 'VP = (A · J / i) / (J − g),   con J = (1 + i)^m − 1 > g';
+        pasos.push('El gradiente se aplica cada m = ' + r.m + ' pagos. J = (1 + ' + n6(r.i) + ')^' + r.m + ' − 1 = ' + Fmt.tasa(r.J, 6));
+        pasos.push('Condición: J = ' + Fmt.tasa(r.J, 4) + ' > g = ' + Fmt.tasa(r.G, 4) + '  ✓');
+        pasos.push('Cada bloque de ' + r.m + ' pagos iguales equivale a un solo pago al final del bloque: A · J / i = ' +
+          Fmt.numero(r.A) + ' × ' + n6(r.J) + ' ÷ ' + n6(r.i) + ' = ' + Fmt.numero(r.partes.Aeq) + ' (es el VF de una anualidad de ' + r.m + ' cuotas)');
+        pasos.push('VP = ' + Fmt.numero(r.partes.Aeq) + ' ÷ (' + n6(r.J) + ' − ' + n6(r.G) + ') = ' + Fmt.numero(r.vp));
+      }
+    }
+    h += '<div class="bloque"><h4>Fórmula utilizada</h4><div class="formula-caja">' + f + '</div>' +
+      '<h4 style="margin-top:18px">Pasos del cálculo</h4><ol class="pasos">' + pasos.map(function (p) { return '<li>' + Linea.escapar(p) + '</li>'; }).join('') + '</ol>' +
+      (r.m > 1 ? '<p style="font-size:14px;color:var(--tinta-2);margin:12px 0 0">Si el gradiente se aplicara con cada pago, J sería igual a i y ' +
+        'la fórmula quedaría como la de clase. Como aquí los pagos son iguales dentro de cada bloque de ' + r.m + ', primero se junta cada bloque ' +
+        'en un solo valor (anualidad del segundo corte) y luego se aplica la perpetuidad con la tasa del período del gradiente.</p>' : '') + '</div>';
+
+    // convergencia
+    var Ns = [12, 60, 120, 360, 1200, 6000].filter(function (N) { return true; });
+    var filas = Ns.map(function (N) { var s = M.Perpetuidades.sumaParcial(r, N); return [N, M.Perpetuidades.cuota(r, N), s, s / r.vp]; });
+    h += '<div class="bloque"><h4>¿Por qué infinitos pagos valen una cantidad finita?</h4>' +
+      '<p style="margin:0 0 10px;font-size:14.5px;color:var(--tinta-2)">Cada pago lejano, traído a hoy con interés compuesto, se encoge ' +
+      'tanto que casi no suma. Mira cómo la suma de los primeros pagos se acerca al valor presente y se queda ahí.</p>' +
+      '<table class="tabla convergencia"><thead><tr><th>Pagos sumados</th><th class="num">Pago número N</th><th class="num">Ese pago, hoy</th>' +
+      '<th class="num">Suma de los primeros N, hoy</th><th>De la perpetuidad</th></tr></thead><tbody>' +
+      filas.map(function (x) {
+        var hoy = x[1] / Math.pow(1 + r.i, x[0]);
+        return '<tr><td>' + Fmt.numero(x[0], 0) + '</td><td class="num">' + Fmt.numero(x[1]) + '</td><td class="num">' + Fmt.numero(hoy) +
+          '</td><td class="num">' + Fmt.numero(x[2]) + '</td><td><span class="barra-conv-fondo" style="display:block"><span class="barra-conv" style="width:' +
+          Math.min(100, x[3] * 100).toFixed(1) + '%"></span></span><span class="pista">' + Fmt.numero(Math.min(100, x[3] * 100), 2) + ' %</span></td></tr>';
+      }).join('') + '<tr class="total"><td colspan="3">Todos los pagos, para siempre</td><td class="num">' + Fmt.numero(r.vp) + '</td><td>100 %</td></tr></tbody></table>' +
+      (r.tipo === 'constante' ? '<p style="margin:12px 0 0;font-size:14.5px;color:var(--tinta-2)">Otra forma de verlo: si hoy pones ' + d(r.vp) +
+        ' al ' + Fmt.tasa(r.i, 4) + ' por ' + u + ', cada ' + u + ' te pagan ' + d(r.vp * r.i) + ' de intereses, justo el pago, y el capital nunca se gasta.</p>' : '') +
+      '</div>';
+
+    // relación con la anualidad
+    var a30 = M.Anualidades.vp(r.A, r.i, Math.min(1200, 30 * Math.round(l.info.nc)), 'vencida');
+    h += '<div class="conexion c3"><b>Conexión con el segundo corte: una perpetuidad es una anualidad que nunca termina</b><p>La fórmula ' +
+      'A / i sale de la anualidad vencida A·[1 − (1 + i)^−n] / i cuando n crece sin fin: (1 + i)^−n se vuelve cero. ' +
+      (r.tipo === 'constante' ? 'Por ejemplo, ' + Math.min(1200, 30 * Math.round(l.info.nc)) + ' pagos (unos 30 años) de ' + d(r.A) + ' valen hoy ' + d(a30) +
+        ', ya el ' + Fmt.numero(a30 / r.vp * 100, 2) + ' % de la perpetuidad.' : '') + '</p></div>';
+
+    h += '<div class="significado"><h4>¿Qué significa este resultado?</h4><p>' + (cred
+      ? 'Comprometerse a pagar ' + d(r.A) + ' cada ' + u + (r.tipo !== 'constante' ? ', con incrementos,' : '') + ' para siempre equivale a una deuda de <strong>' +
+        d(r.vp) + '</strong> hoy. Si alguien te ofrece cancelar esa obligación por menos de esa cifra, te conviene.'
+      : 'Recibir ' + d(r.A) + ' cada ' + u + (r.tipo !== 'constante' ? ', con incrementos,' : '') + ' para siempre vale hoy <strong>' + d(r.vp) +
+        '</strong>. Ese es el máximo que tendría sentido pagar por esa inversión (un local, un fondo) con esta tasa.') + '</p></div>';
+    return h;
+  },
+
+  EJEMPLOS: [
+    { nombre: 'Enunciado: local que paga 1.000.000 de arriendo mensual, al 1 % EM',
+      e: { operacion: 'inversion', tipo: 'constante', periodo: 'mensual', A: '1.000.000', tasa: { valor: '1', tipo: 'efectiva', periodo: 'mensual', modalidad: 'vencida' } } },
+    { nombre: 'Clase: 150.000 mensuales con gradiente aritmético de 5.000, 11,35 % EA',
+      e: { operacion: 'inversion', tipo: 'aritmetico', periodo: 'mensual', A: '150.000', G: '5.000', tasa: { valor: '11,35', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' } } },
+    { nombre: 'Taller Ex6: 395.000 trimestrales con gradiente geométrico de 1,15 %, 8,73 % EA',
+      e: { operacion: 'inversion', tipo: 'geometrico', periodo: 'trimestral', A: '395.000', G: '1,15', tasa: { valor: '8,73', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' } } },
+    { nombre: 'Reto de clase: 2.500.000 bimestrales con gradiente geométrico de 0,65 % cada 4 meses, 12,35 % EA',
+      e: { operacion: 'inversion', tipo: 'geometrico', periodo: 'bimestral', A: '2.500.000', G: '0,65', cambio: 'cuatrimestral',
+        tasa: { valor: '12,35', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' } } },
+    { nombre: 'Taller en clase: 520.000 semestrales con gradiente aritmético de 8.000, 9,87 % EA',
+      e: { operacion: 'inversion', tipo: 'aritmetico', periodo: 'semestral', A: '520.000', G: '8.000', tasa: { valor: '9,87', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' } } }
+  ],
+
+  cargarEjemplo: function () {
+    var ej = Perp.EJEMPLOS[Perp.iEjemplo % Perp.EJEMPLOS.length]; Perp.iEjemplo++;
+    var E = Perp.inicial();
+    for (var k in ej.e) E[k] = k === 'tasa' ? TasaUI.nueva(ej.e.tasa) : ej.e[k];
+    Perp.estado = E; Perp.pintarTodo(); Perp.calcular();
+  },
+
+  iniciar: function () {
+    Perp.estado = Perp.inicial(); Perp.pintarTodo();
+    $('#pe-calcular').addEventListener('click', Perp.calcular);
+    $('#pe-ejemplo').addEventListener('click', Perp.cargarEjemplo);
+    $('#pe-limpiar').addEventListener('click', function () { Perp.estado = Perp.inicial(); Perp.pintarTodo(); $('#pe-resultado').innerHTML = ''; });
+  }
+};
+
+/* ------------------------------------------------------------------
+   11.3 SIMULADOR DE SISTEMAS DE AMORTIZACIÓN
+   ------------------------------------------------------------------ */
+var Amort = {
+
+  SISTEMAS: [
+    { id: 'frances', titulo: 'Francés (cuota fija)', sub: 'Todas las cuotas iguales. Al inicio se paga más interés; al final, más capital.' },
+    { id: 'aleman', titulo: 'Alemán (abono fijo)', sub: 'El abono a capital es igual siempre. La cuota baja con el tiempo.' },
+    { id: 'americanoCI', titulo: 'Americano con intereses', sub: 'Cada período se pagan solo los intereses; el capital, en la última cuota.' },
+    { id: 'americanoSI', titulo: 'Americano sin intereses', sub: 'Balloon payment: no se paga nada; los intereses se suman al saldo y todo se paga al final.' },
+    { id: 'leasing', titulo: 'Leasing financiero', sub: 'Cuota fija como el francés, pero el saldo final es la opción de compra, no cero.' }
+  ],
+  NOMBRES: { frances: 'Francés', aleman: 'Alemán', americanoCI: 'Americano con intereses', americanoSI: 'Americano sin intereses', leasing: 'Leasing' },
+
+  estado: null, iEjemplo: 0, ultimo: null,
+
+  inicial: function () {
+    return { sistema: 'frances', moneda: 'COP', monto: '', periodo: 'mensual', mesesN: '7', n: '', otros: '', opcion: '10',
+      tasa: TasaUI.nueva({ valor: '', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' }),
+      gracia: { on: false, periodos: '', tipo: 'sinIntereses' },
+      abonos: { on: false, lista: [{ cuota: '', valor: '' }] },
+      compra: { on: false, desde: '', otros: '', tasa: TasaUI.nueva({ valor: '', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' }) } };
+  },
+
+  aplica: function (evento) {
+    var s = Amort.estado.sistema;
+    if (evento === 'compra') return s === 'frances' || s === 'aleman' || s === 'leasing';
+    return s === 'frances' || s === 'leasing';
+  },
+
+  info: function () { var E = Amort.estado; return C3.infoPeriodo(E.periodo, E.mesesN); },
+
+  pintarCampos: function () {
+    var E = Amort.estado, lea = E.sistema === 'leasing', h = '';
+    h += C3.campoMoneda('am-moneda', E.moneda);
+    h += C3.campoDinero('am-monto', 'monto', lea ? 'Valor del bien (monto financiado)' : 'Monto del crédito', E.monto, E.moneda);
+    h += C3.campoSelect('am-periodo', 'periodo', '¿Cada cuánto se paga una cuota?', C3.opcionesPeriodo(E.periodo), 'La tasa se convertirá a este período.');
+    if (TasaUI.esN(E.periodo)) h += C3.campoTexto('am-mesesN', 'mesesN', '¿Cada cuántos ' + TasaUI.unidadN(E.periodo) + '?', E.mesesN, '7');
+    h += C3.campoTexto('am-n', 'n', 'Plazo: número total de cuotas', E.n, '24', 'Incluye los periodos de gracia, si los hay. 10 años mensuales = 120.');
+    h += C3.campoDinero('am-otros', 'otros', 'Otros costos por período (opcional)', E.otros, E.moneda, 'Seguro, cuota de manejo. Se suma a la cuota.');
+    if (lea) h += C3.campoTexto('am-opcion', 'opcion', 'Opción de compra (% del valor del bien)', E.opcion, '10', 'Es el saldo con el que termina la tabla.', '%');
+    var z = $('#am-campos'); z.innerHTML = h;
+    C3.enlazar(z, E, Amort.pintarTodo, function () { Amort.vista(); });
+  },
+
+  vista: function () {
+    var info; try { info = Amort.info(); } catch (e) { return; }
+    C3.notaTasa($('#am-tasa'), Amort.estado.tasa, info);
+    if (Amort.estado.compra.on && $('#am-tasa2')) C3.notaTasa($('#am-tasa2'), Amort.estado.compra.tasa, info);
+  },
+
+  pintarEventos: function () {
+    var E = Amort.estado, z = $('#am-eventos'), mon = Fmt.MONEDAS[E.moneda];
+    var caja = function (clave, titulo, sub, cuerpo) {
+      var ap = Amort.aplica(clave), on = ap && E[clave].on;
+      return '<div class="evento' + (on ? ' activo' : '') + (ap ? '' : ' inactivo') + '"><label class="evento-cab">' +
+        '<input type="checkbox" data-ev="' + clave + '"' + (on ? ' checked' : '') + (ap ? '' : ' disabled') + '>' +
+        '<span><b>' + titulo + '</b><small>' + sub + '</small></span>' +
+        (ap ? '' : '<span class="no-aplica">No aplica en ' + Amort.NOMBRES[E.sistema].toLowerCase() + '</span>') + '</label>' +
+        (on ? '<div class="evento-cuerpo">' + cuerpo + '</div>' : '') + '</div>';
+    };
+    var g = E.gracia, a = E.abonos, c = E.compra;
+    var h = caja('gracia', 'Periodo de gracia al inicio', 'Unos períodos sin abono a capital y después cuota fija (sistema francés). El plazo total los incluye.',
+      '<div class="campos">' + C3.campoTexto('am-g-n', 'periodos', 'Periodos de gracia', g.periodos, '6') +
+      '<div class="campo"><label>Durante la gracia…</label><div class="segmento" role="group">' +
+      '<button type="button" data-gtipo="sinIntereses" aria-pressed="' + (g.tipo === 'sinIntereses') + '">No se paga nada</button>' +
+      '<button type="button" data-gtipo="conIntereses" aria-pressed="' + (g.tipo === 'conIntereses') + '">Se pagan los intereses</button></div>' +
+      '<span class="pista">' + (g.tipo === 'sinIntereses' ? 'Los intereses se suman al saldo: la deuda crece.' : 'El saldo no cambia durante la gracia.') + '</span></div></div>');
+    h += caja('abonos', 'Abono extraordinario a capital', 'Un pago extra junto con una cuota. El plazo se mantiene y la cuota se recalcula desde la siguiente.',
+      a.lista.map(function (x, k) {
+        return '<div class="fila-extra tres" data-k="' + k + '"><span class="flujo-num">' + (k + 1) + '</span>' +
+          '<div class="campo"><label>Valor del abono</label><div class="con-simbolo"><span class="simbolo">' + mon + '</span>' +
+          '<input type="text" inputmode="decimal" class="control" data-ab="valor" data-dinero="1" value="' + C3.esc(x.valor) + '" placeholder="1.000.000"></div></div>' +
+          '<div class="campo"><label>Junto con la cuota n.º</label><input type="text" inputmode="numeric" class="control" data-ab="cuota" value="' +
+          C3.esc(x.cuota) + '" placeholder="12"></div>' +
+          '<button class="quitar" type="button" data-quitar-ab="' + k + '" aria-label="Quitar el abono ' + (k + 1) + '">×</button></div>';
+      }).join('') + '<button class="btn btn-suave" type="button" id="am-agregar-ab">+ Otro abono</button>');
+    h += caja('compra', 'Compra de cartera', 'Otro banco compra la deuda y desde una cuota cobra una tasa nueva (y otros costos nuevos).',
+      '<div class="campos">' + C3.campoTexto('am-c-desde', 'desde', 'Desde la cuota n.º (incluida)', c.desde, '16',
+        'La primera cuota que se paga al banco nuevo.') +
+      C3.campoDinero('am-c-otros', 'otros', 'Nuevos otros costos por período', c.otros, E.moneda, 'Vacío = los mismos de antes.') + '</div>' +
+      '<div id="am-tasa2" style="margin-top:14px"></div>');
+    z.innerHTML = h;
+
+    $$('[data-ev]', z).forEach(function (n) {
+      n.addEventListener('change', function () {
+        E[n.dataset.ev].on = n.checked; Amort.pintarEventos();
+      });
+    });
+    $$('[data-gtipo]', z).forEach(function (b) { b.addEventListener('click', function () { E.gracia.tipo = b.dataset.gtipo; Amort.pintarEventos(); }); });
+    var gz = $('#am-g-n', z); if (gz) gz.addEventListener('input', function () { E.gracia.periodos = gz.value; });
+    ['am-c-desde', 'am-c-otros'].forEach(function (id) {
+      var n = $('#' + id, z); if (!n) return;
+      n.addEventListener('input', function () { E.compra[n.dataset.c] = n.value; });
+      if (n.dataset.dinero) n.addEventListener('blur', function () { Fmt.normalizarCampo(n); E.compra[n.dataset.c] = n.value; });
+    });
+    $$('[data-ab]', z).forEach(function (n) {
+      var k = +n.closest('.fila-extra').dataset.k;
+      n.addEventListener('input', function () { E.abonos.lista[k][n.dataset.ab] = n.value; });
+      if (n.dataset.dinero) n.addEventListener('blur', function () { Fmt.normalizarCampo(n); E.abonos.lista[k][n.dataset.ab] = n.value; });
+    });
+    $$('[data-quitar-ab]', z).forEach(function (b) {
+      b.addEventListener('click', function () {
+        E.abonos.lista.splice(+b.dataset.quitarAb, 1);
+        if (!E.abonos.lista.length) { E.abonos.on = false; E.abonos.lista = [{ cuota: '', valor: '' }]; }
+        Amort.pintarEventos();
+      });
+    });
+    var ag = $('#am-agregar-ab', z); if (ag) ag.addEventListener('click', function () { E.abonos.lista.push({ cuota: '', valor: '' }); Amort.pintarEventos(); });
+    if ($('#am-tasa2')) {
+      TasaUI.render($('#am-tasa2'), E.compra.tasa, { titulo: 'Nueva tasa del banco que compra la cartera', idp: 'amt2', onCambio: Amort.vista, nota: '' });
+      Amort.vista();
+    }
+  },
+
+  pintarTodo: function () {
+    var E = Amort.estado;
+    C3.grupo($('#am-sistema'), Amort.SISTEMAS, E, 'sistema', Amort.pintarTodo);
+    Amort.pintarCampos();
+    TasaUI.render($('#am-tasa'), E.tasa, { titulo: 'La tasa que te dan', idp: 'amt', onCambio: Amort.vista, nota: '' });
+    Amort.pintarEventos();
+    Amort.vista();
+  },
+
+  leer: function () {
+    var E = Amort.estado, info = Amort.info();
+    var monto = C3.dinero(E.monto, E.sistema === 'leasing' ? 'el valor del bien' : 'el monto del crédito');
+    var n = C3.entero(E.n, 'el plazo (número de cuotas)', 1);
+    var otros = String(E.otros).trim() === '' ? 0 : C3.dinero(E.otros, 'el valor de otros costos', true);
+    var t = TasaUI.leer(E.tasa, true);
+    var conv = M.Tasas.aEfectivaVencida(t, info.clave, info.mesesN);
+    var cfg = { sistema: E.sistema, monto: monto, n: n, i: conv.valor, otros: otros, periodosPorAnio: info.nc };
+    if (E.sistema === 'leasing') {
+      var op = Fmt.parsear(E.opcion);
+      if (!isFinite(op)) throw new Error('Falta el porcentaje de la opción de compra.');
+      cfg.opcionCompra = op / 100;
+    }
+    var l = { cfg: cfg, conv: conv, info: info, tasaUsuario: t };
+    if (Amort.aplica('gracia') && E.gracia.on) {
+      cfg.gracia = { periodos: C3.entero(E.gracia.periodos, 'el número de periodos de gracia', 1), tipo: E.gracia.tipo };
+    }
+    if (Amort.aplica('abonos') && E.abonos.on) {
+      cfg.abonos = E.abonos.lista.map(function (x, k) {
+        return { periodo: C3.entero(x.cuota, 'la cuota del abono ' + (k + 1), 1), monto: C3.dinero(x.valor, 'el valor del abono ' + (k + 1)) };
+      });
+    }
+    if (Amort.aplica('compra') && E.compra.on) {
+      var t2 = TasaUI.leer(E.compra.tasa, true);
+      var conv2 = M.Tasas.aEfectivaVencida(t2, info.clave, info.mesesN);
+      cfg.compra = { desde: C3.entero(E.compra.desde, 'la cuota desde la que aplica la compra de cartera', 1), i: conv2.valor,
+        otros: String(E.compra.otros).trim() === '' ? otros : C3.dinero(E.compra.otros, 'los nuevos otros costos', true) };
+      l.conv2 = conv2; l.tasaUsuario2 = t2;
+    }
+    return l;
+  },
+
+  calcular: function () {
+    var z = $('#am-resultado');
+    try {
+      var l = Amort.leer();
+      var r = M.Amortizacion.tabla(l.cfg);
+      var comp = M.Amortizacion.comparar({ monto: l.cfg.monto, n: l.cfg.n, i: l.cfg.i, otros: l.cfg.otros, periodosPorAnio: l.cfg.periodosPorAnio });
+      Amort.ultimo = { r: r, l: l };
+      z.innerHTML = Amort.resultadoHTML(r, l, comp);
+      C3.enlazarPuente(z, 'am', Amort.estado.tasa, l.info);
+      if (l.conv2) C3.enlazarPuente(z, 'am2', Amort.estado.compra.tasa, l.info);
+      z.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (e) { C3.error(z, e, 'No se pudo generar la tabla'); }
+  },
+
+  resultadoHTML: function (r, l, comp) {
+    var E = Amort.estado, mon = E.moneda, d = function (v) { return Fmt.dinero(v, mon); }, N = Fmt.numero;
+    var u = l.info.uno, lea = r.sistema === 'leasing', SI = r.sistema === 'americanoSI';
+    var hayAd = r.totales.adicional > 0;
+    var ppal = SI ? r.filas[r.n] : r.filas[1];
+    var h = '<div class="resultado-principal credito"><p class="rotulo">Tabla de amortización · ' + Amort.NOMBRES[r.sistema] + '</p>' +
+      '<div class="doble-cifra"><div><p class="rotulo">' + (SI ? 'Pago final (cuota ' + r.n + ')' : 'Primera cuota') + '</p><div class="cifra-grande">' +
+      d(ppal.cuota) + '</div></div><div><p class="rotulo">Costo efectivo anual real</p><div class="cifra-grande">' +
+      (r.costoEA === null ? '—' : Fmt.tasa(r.costoEA, 2)) + '</div></div></div>' +
+      '<p class="nota">' + d(r.monto) + ' a ' + r.n + ' cuotas cada ' + u + ', con una tasa del ' + Fmt.tasa(r.i, 4) + ' efectiva ' + l.info.adj +
+      ' vencida' + (r.otros ? ' y otros costos de ' + d(r.otros) + ' por período' : '') + '. Intereses totales: <b class="cifra">' +
+      d(r.totales.interes) + '</b> · Total pagado: <b class="cifra">' + d(r.totalPagado) + '</b>' + (lea ? ' (incluye la opción de compra)' : '') + '.</p></div>';
+
+    h += '<div class="validacion ' + (r.cuadra ? 'ok' : 'mal') + '"><span class="chulo">' + (r.cuadra ? '✓' : '!') + '</span><span>' +
+      (lea ? '<b>Saldo final = opción de compra.</b> La tabla termina en ' + d(r.saldoFinal) + ', que es el ' + Fmt.numero(r.opcionCompra * 100, 2) +
+        ' % de ' + d(r.monto) + '. En el leasing el saldo no llega a cero: ese valor se paga si se ejerce la opción de compra.'
+        : '<b>Saldo final = ' + d(Math.abs(r.saldoFinal) < 0.005 ? 0 : r.saldoFinal) + '.</b> ' + (r.cuadra ? 'El crédito queda totalmente pagado en la cuota ' + r.n + '.' : 'La tabla no cuadra.')) +
+      '</span></div>';
+
+    h += '<div class="trio">' +
+      '<div class="magnitud vf"><span class="simbolo-mag">Σ i</span><p class="que-es">Total de intereses</p><div class="valor">' + d(r.totales.interes) + '</div></div>' +
+      '<div class="magnitud i-may"><span class="simbolo-mag">Σ otros</span><p class="que-es">Total de otros costos</p><div class="valor">' + d(r.totales.otros) + '</div></div>' +
+      '<div class="magnitud i-min"><span class="simbolo-mag">Σ cuotas</span><p class="que-es">Total pagado' + (lea ? ' con la opción' : '') + '</p><div class="valor">' + d(r.totalPagado) + '</div></div></div>';
+
+    h += C3.bloqueConversion('La tasa que entra a la tabla', l.conv, l.tasaUsuario, l.info, 'am');
+    if (l.conv2) h += C3.bloqueConversion('La tasa nueva de la compra de cartera', l.conv2, l.tasaUsuario2, l.info, 'am2');
+
+    // cómo se calculó: eventos
+    var li = [];
+    var i6 = function (x) { return Fmt.tasa(x, 6); };
+    li.push(['Interés de cada período', 'Interés_t = Saldo_(t−1) × i  →  cuota 1: ' + N(r.monto) + ' × ' + i6(r.i) + ' = ' + N(r.filas[1].interes),
+      'Es interés compuesto: el interés se calcula sobre lo que se debe, con la tasa periódica.']);
+    if (r.gracia) {
+      li.push(['Periodo de gracia: cuotas 1 a ' + r.gracia.periodos, r.gracia.tipo === 'sinIntereses'
+        ? 'Cuota = 0' + (r.otros ? ' + otros' : '') + ' · el saldo crece: ' + N(r.monto) + ' × (1 + i)^' + r.gracia.periodos + ' = ' + N(r.filas[r.gracia.periodos].saldo)
+        : 'Cuota = intereses' + (r.otros ? ' + otros' : '') + ' = ' + N(r.filas[1].interes) + (r.otros ? ' + ' + N(r.otros) : '') + ' · el saldo no cambia',
+        r.gracia.tipo === 'sinIntereses' ? 'No pagar los intereses hace que se sumen a la deuda y generen más intereses.' : 'Se pagan los intereses, pero no se abona nada a capital.']);
+    }
+    r.eventos.forEach(function (ev) {
+      if (ev.tipo === 'cuota') {
+        var base = (lea ? 'PAGO(i; n; −VP; VF) = (VP·(1 + i)^n − VF) · i / ((1 + i)^n − 1)' : 'PAGO(i; n; −VP) = VP · i·(1 + i)^n / ((1 + i)^n − 1)');
+        var motivo = ev.periodo === 1 ? '' : (r.gracia && ev.periodo === r.gracia.periodos + 1) ? ' (al terminar la gracia)'
+          : (r.compra && ev.periodo === r.compra.desde) ? ' (recalculada con la tasa nueva)' : ' (recalculada después del abono)';
+        li.push(['Cuota fija desde la cuota ' + ev.periodo + motivo,
+          base + '  →  VP = ' + N(ev.saldo) + ', i = ' + i6(ev.tasa) + ', n = ' + ev.restantes + (lea ? ', VF = ' + N(ev.vf) : '') + '  →  ' + N(ev.cuota) +
+          (r.totales.otros > 0 ? ' + otros' : ''),
+          (ev.periodo === 1 || (r.gracia && ev.periodo === r.gracia.periodos + 1)) ? 'Es la cuota de una anualidad vencida del segundo corte' +
+            (r.gracia && ev.periodo > 1 ? ', calculada sobre el saldo al terminar la gracia y las cuotas que quedan' : '') +
+            (lea ? ', dejando la opción de compra como valor futuro.' : '.')
+            : 'Se recalcula con el saldo y las cuotas que faltan. El plazo no cambia.']);
+      } else if (ev.tipo === 'abonoFijo') {
+        li.push(['Abono fijo a capital desde la cuota ' + ev.periodo, 'Abono = Saldo ÷ cuotas que faltan = ' + N(ev.saldo) + ' ÷ ' + ev.restantes + ' = ' + N(ev.abonoFijo),
+          'Cuota = interés + abono fijo + otros. Como el saldo baja, el interés baja y la cuota también.']);
+      } else if (ev.tipo === 'abono') {
+        li.push(['Abono extraordinario en la cuota ' + ev.periodo, 'Se paga ' + N(ev.monto) + ' junto con la cuota. Saldo después del abono: ' + N(ev.saldo),
+          'Todo el abono va a capital. Con menos deuda se pagan menos intereses y la cuota baja desde la cuota ' + (ev.periodo + 1) + '.']);
+      } else if (ev.tipo === 'compra') {
+        li.push(['Compra de cartera desde la cuota ' + ev.periodo, 'El banco nuevo paga el saldo de ' + N(ev.saldo) + ' y cobra ' + i6(ev.tasa) + ' por período' +
+          (ev.otros !== r.otros ? ' con otros costos de ' + N(ev.otros) : ''), 'Desde aquí el interés se calcula con la tasa nueva.']);
+      }
+    });
+    if (r.sistema === 'americanoSI') li.push(['Pago final', 'Cuota ' + r.n + ' = saldo + intereses = VP · (1 + i)^n = ' + N(r.filas[r.n].cuota - r.filas[r.n].otros),
+      'Durante el crédito no se paga nada: los intereses se suman al saldo período a período (interés compuesto).']);
+    if (r.sistema === 'americanoCI') li.push(['Cuotas del americano con intereses', 'Cuotas 1 a ' + (r.n - 1) + ' = VP × i = ' + N(r.filas[1].interes) +
+      ' · cuota ' + r.n + ' = intereses + capital = ' + N(r.filas[r.n].cuota - r.filas[r.n].otros), 'El saldo no baja hasta el final.']);
+    if (r.totales.otros > 0) li.push(['Otros costos', 'Se suman a la cuota, por fuera de la fórmula, y se restan en el abono a capital: Abono = Cuota − Interés − Otros',
+      'No reducen la deuda, pero sí encarecen el crédito: por eso el costo real es mayor que la tasa.']);
+    h += '<div class="bloque"><h4>Cómo se construyó la tabla</h4><ul class="lista-eventos">' + li.map(function (x) {
+      return '<li><b style="color:var(--tinta)">' + x[0] + '</b><span class="cuenta">' + Linea.escapar(x[1]) + '</span>' + x[2] + '</li>';
+    }).join('') + '</ul></div>';
+
+    // tabla
+    var marcas = function (f) {
+      var m = '';
+      if (f.fase === 'gracia' && r.gracia && f.n <= r.gracia.periodos) m += '<span class="marca-ev g">gracia</span>';
+      if (r.compra && f.n === r.compra.desde) m += '<span class="marca-ev c">compra de cartera</span>';
+      if (f.adicional) m += '<span class="marca-ev a">abono extra</span>';
+      if (r.eventos.some(function (e) { return e.tipo === 'cuota' && e.periodo === f.n && f.n !== 1; })) m += '<span class="marca-ev r">cuota nueva</span>';
+      return m;
+    };
+    h += '<div class="bloque"><h4>Tabla de amortización</h4>' +
+      '<p style="margin:0 0 12px;font-size:14px;color:var(--tinta-2)">Cuota = interés + abono a capital + otros. Abono a capital = cuota − interés − otros. ' +
+      'Saldo = saldo anterior − abono a capital.' + (hayAd ? ' En la cuota con abono extraordinario, la cuota y el abono a capital lo incluyen.' : '') + '</p>' +
+      '<div class="tabla-amort-caja"><table class="tabla-amort"><thead><tr><th>n</th><th>Cuota</th><th>Interés</th><th>Otros</th>' +
+      (hayAd ? '<th>Abono adicional</th>' : '') + '<th>Abono a capital</th><th>Saldo</th></tr></thead><tbody>' +
+      r.filas.map(function (f) {
+        if (f.n === 0) return '<tr><td>0 <span class="marca-ev r">desembolso</span></td><td>—</td><td>—</td><td>—</td>' + (hayAd ? '<td>—</td>' : '') +
+          '<td>—</td><td>' + N(f.saldo) + '</td></tr>';
+        var cls = (f.adicional ? 'con-abono' : (f.fase === 'gracia' ? 'gracia' : (f.nueva ? 'nueva' : '')));
+        return '<tr class="' + cls + '"><td>' + f.n + marcas(f) + '</td><td>' + N(f.cuota) + '</td><td>' + N(f.interes) + '</td><td>' + N(f.otros) + '</td>' +
+          (hayAd ? '<td>' + (f.adicional ? N(f.adicional) : '—') + '</td>' : '') + '<td>' + N(f.abono) + '</td><td>' +
+          N(Math.abs(f.saldo) < 0.005 ? 0 : f.saldo) + '</td></tr>';
+      }).join('') +
+      '<tr class="total"><td>Totales</td><td>' + N(r.totales.cuota) + '</td><td>' + N(r.totales.interes) + '</td><td>' + N(r.totales.otros) + '</td>' +
+      (hayAd ? '<td>' + N(r.totales.adicional) + '</td>' : '') + '<td>' + N(r.totales.abono) + '</td><td>' + N(Math.abs(r.saldoFinal) < 0.005 ? 0 : r.saldoFinal) +
+      '</td></tr></tbody></table></div></div>';
+
+    // gráfica de interés vs capital
+    var ser = function (campo) { return r.filas.slice(1).map(function (f) { return [f.n, Math.max(0, f[campo])]; }); };
+    h += '<div class="bloque"><h4>A dónde va cada peso, período a período</h4>' +
+      C3.grafica([{ nombre: 'Interés', color: '#B3341F', puntos: ser('interes') }, { nombre: 'Abono a capital', color: '#0B7A6B', puntos: ser('abono') },
+        { nombre: 'Saldo', color: '#2B4C8C', puntos: r.filas.map(function (f) { return [f.n, Math.max(0, f.saldo)]; }) }].slice(0, 2),
+        { titulo: 'Interés y abono a capital por período' }) +
+      '<p style="margin:10px 0 0;font-size:14px;color:var(--tinta-2)">' + ({
+        frances: 'En el francés la cuota es igual, pero al inicio casi todo es interés y al final casi todo es capital.',
+        leasing: 'Como en el francés, al inicio la cuota es casi toda interés. El capital que queda al final es la opción de compra.',
+        aleman: 'En el alemán el abono a capital es una línea plana y el interés baja: por eso la cuota baja.',
+        americanoCI: 'En el americano con intereses el abono a capital es cero hasta la última cuota, cuando se paga todo.',
+        americanoSI: 'En el americano sin intereses el abono a capital es negativo (la deuda crece) hasta el pago final.' })[r.sistema] + '</p></div>';
+
+    // costo real
+    var nc = l.info.nc;
+    h += '<div class="bloque"><h4>Costo efectivo anual real (TIR)</h4><p style="margin:0 0 10px;font-size:14.5px;color:var(--tinta-2)">' +
+      'Se arman los flujos de efectivo: el desembolso entra en positivo (+' + N(r.monto) + ' en el período 0) y cada cuota sale en negativo' +
+      (lea ? ', y al final también la opción de compra (−' + N(r.valorOpcion) + ')' : '') + '. La TIR de esos flujos es el costo periódico ' +
+      'real; luego se pasa a efectiva anual con la conversión de tasas.</p>' +
+      '<ol class="pasos"><li>' + Linea.escapar('Flujos: +' + N(r.flujos[0]) + ' · ' + r.flujos.slice(1, 4).map(function (x) { return N(x); }).join(' · ') +
+        (r.n > 3 ? ' · … · ' + N(r.flujos[r.n]) : '')) + '</li>' +
+      '<li>' + Linea.escapar('TIR = ' + Fmt.tasa(r.tirPeriodica, 6) + ' efectiva ' + l.info.adj) + '</li>' +
+      '<li>' + Linea.escapar('Costo EA = (1 + ' + Fmt.tasa(r.tirPeriodica, 6) + ')^' + TasaUI.ncTexto(l.info) + ' − 1 = ' + Fmt.tasa(r.costoEA, 4)) + '</li></ol>' +
+      '<p style="margin:12px 0 0;font-size:14.5px;color:var(--tinta-2)">' + (Math.abs(r.costoEA - (Math.pow(1 + r.i, nc) - 1)) < 1e-7
+        ? 'Sin otros costos ni cambios de tasa, el costo real es igual a la tasa del crédito: ' + Fmt.tasa(Math.pow(1 + r.i, nc) - 1, 4) + ' EA.'
+        : 'La tasa del crédito equivale a ' + Fmt.tasa(Math.pow(1 + r.i, nc) - 1, 4) + ' EA, pero el costo real es <b>' + Fmt.tasa(r.costoEA, 4) + ' EA</b>' +
+          (r.costoEA > Math.pow(1 + r.i, nc) - 1 ? ': los otros costos lo encarecen en ' + Fmt.tasa(r.costoEA - (Math.pow(1 + r.i, nc) - 1), 2) + ' puntos.' : '.')) + '</p></div>';
+
+    // comparativa
+    var minI = Math.min.apply(null, comp.map(function (c) { return c.intereses; }));
+    var maxI = Math.max.apply(null, comp.map(function (c) { return c.intereses; }));
+    var primeras = comp.filter(function (c) { return c.sistema !== 'americanoSI'; }).map(function (c) { return c.primeraCuota; });
+    h += '<div class="bloque"><h4>El mismo crédito por los tres sistemas</h4><p style="margin:0;font-size:14.5px;color:var(--tinta-2)">' + d(r.monto) +
+      ', ' + r.n + ' cuotas, ' + Fmt.tasa(r.i, 4) + ' por período' + (r.otros ? ', otros ' + d(r.otros) : '') +
+      '. Sin gracia, abonos ni compra de cartera, para comparar en igualdad de condiciones.</p><div class="comparativa">' +
+      comp.map(function (c) {
+        var act = c.sistema === r.sistema || (lea && c.sistema === 'frances');
+        return '<div class="mini' + (act ? ' activa' : '') + '"><h5>' + Amort.NOMBRES[c.sistema] + (act ? (lea ? ' · el más parecido al tuyo' : ' · el tuyo') : '') + '</h5><dl>' +
+          '<div><dt>Primera cuota</dt><dd' + (c.sistema !== 'americanoSI' && c.primeraCuota === Math.min.apply(null, primeras) ? ' class="mejor"' : '') + '>' +
+          d(c.primeraCuota) + '</dd></div>' +
+          '<div><dt>Última cuota</dt><dd>' + d(c.ultimaCuota) + '</dd></div>' +
+          '<div><dt>Total intereses</dt><dd class="' + (c.intereses === minI ? 'mejor' : c.intereses === maxI ? 'peor' : '') + '">' + d(c.intereses) + '</dd></div>' +
+          '<div><dt>Total pagado</dt><dd>' + d(c.totalPagado) + '</dd></div></dl></div>';
+      }).join('') + '</div>' +
+      '<p style="margin:14px 0 0;font-size:14.5px;color:var(--tinta-2)"><b>¿Cuál conviene?</b> El <b>alemán</b> paga menos intereses porque abona más capital al inicio, ' +
+      'pero su primera cuota es la más alta: sirve a quien hoy tiene buen flujo de caja. El <b>francés</b> da una cuota estable, fácil de presupuestar: ' +
+      'sirve a un asalariado. El <b>americano con intereses</b> tiene la cuota más baja durante el crédito, pero un pago enorme al final: sirve a quien ' +
+      'espera un ingreso grande (una venta, una cosecha). El <b>americano sin intereses</b> es el que más intereses paga, porque los intereses también generan intereses.</p></div>';
+
+    h += '<div class="significado"><h4>¿Qué significa este resultado?</h4><p>De los <strong>' + d(r.totalPagado) + '</strong> que pagarás en total' +
+      (lea ? ' (con la opción de compra)' : '') + ', <strong>' + d(r.monto) + '</strong> devuelven lo prestado, <strong>' + d(r.totales.interes) +
+      '</strong> son intereses' + (r.totales.otros ? ' y <strong>' + d(r.totales.otros) + '</strong> son otros costos' : '') + '. ' +
+      'Por cada peso prestado pagas <strong>' + Fmt.numero(r.totalPagado / r.monto, 2) + '</strong> pesos. El costo real del crédito es ' +
+      Fmt.tasa(r.costoEA, 2) + ' efectivo anual: esa es la cifra para compararlo con otras ofertas.</p></div>';
+    return h;
+  },
+
+  EJEMPLOS: [
+    { nombre: 'Taller (Laura): francés con cuota de manejo y costo real', e: { sistema: 'frances', monto: '4.720.000', periodo: 'mensual', n: '18', otros: '17.600',
+      tasa: { valor: '19,8', tipo: 'nominal', periodo: 'bimestral', modalidad: 'anticipada' } } },
+    { nombre: 'Taller (Andrés): alemán trimestral con cuota de manejo', e: { sistema: 'aleman', monto: '365.000.000', periodo: 'trimestral', n: '36', otros: '79.000',
+      tasa: { valor: '15,73', tipo: 'nominal', periodo: 'mensual', modalidad: 'anticipada' } } },
+    { nombre: 'Taller (Valentina): francés con seguro y abono extraordinario de 7.000.000 en la cuota 24', e: { sistema: 'frances', monto: '188.000.000',
+      periodo: 'mensual', n: '60', otros: '8.900', tasa: { valor: '15,43', tipo: 'nominal', periodo: 'trimestral', modalidad: 'anticipada' },
+      abonos: { on: true, lista: [{ cuota: '24', valor: '7.000.000' }] } } },
+    { nombre: 'Taller (Camila): compra de cartera desde la cuota 19 con tasa y seguro nuevos', e: { sistema: 'frances', monto: '126.000.000', periodo: 'mensual',
+      n: '66', otros: '19.700', tasa: { valor: '20,36', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' },
+      compra: { on: true, desde: '19', otros: '8.400', tasa: { valor: '16,39', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' } } } },
+    { nombre: 'Taller (Lorenzo): vivienda con 14 meses de gracia pagando intereses', e: { sistema: 'frances', monto: '437.500.000', periodo: 'mensual', n: '204',
+      tasa: { valor: '11,97', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' }, gracia: { on: true, periodos: '14', tipo: 'conIntereses' } } },
+    { nombre: 'Taller: leasing de 380.000.000 con opción del 7 % y abono de 50.000.000 en la cuota 30', e: { sistema: 'leasing', monto: '380.000.000',
+      periodo: 'mensual', n: '96', opcion: '7', tasa: { valor: '12,24', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' },
+      abonos: { on: true, lista: [{ cuota: '30', valor: '50.000.000' }] } } },
+    { nombre: 'Reto de clase: leasing de un carro con gracia y compra de cartera desde la cuota 37', e: { sistema: 'leasing', monto: '160.000.000',
+      periodo: 'mensual', n: '72', opcion: '5', tasa: { valor: '12,55', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' },
+      gracia: { on: true, periodos: '10', tipo: 'conIntereses' },
+      compra: { on: true, desde: '37', otros: '', tasa: { valor: '9,12', tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' } } } },
+    { nombre: 'Clase: americano sin pago de intereses, 1.000.000 a 24 meses, 16,72 % NACA', e: { sistema: 'americanoSI', monto: '1.000.000', periodo: 'mensual',
+      n: '24', tasa: { valor: '16,72', tipo: 'nominal', periodo: 'cuatrimestral', modalidad: 'anticipada' } } }
+  ],
+
+  cargarEjemplo: function () {
+    var ej = Amort.EJEMPLOS[Amort.iEjemplo % Amort.EJEMPLOS.length]; Amort.iEjemplo++;
+    var E = Amort.inicial();
+    for (var k in ej.e) {
+      if (k === 'tasa') E.tasa = TasaUI.nueva(ej.e.tasa);
+      else if (k === 'compra') { E.compra = { on: true, desde: ej.e.compra.desde, otros: ej.e.compra.otros, tasa: TasaUI.nueva(ej.e.compra.tasa) }; }
+      else if (k === 'abonos') E.abonos = { on: true, lista: ej.e.abonos.lista.map(function (x) { return { cuota: x.cuota, valor: x.valor }; }) };
+      else if (k === 'gracia') E.gracia = { on: true, periodos: ej.e.gracia.periodos, tipo: ej.e.gracia.tipo };
+      else E[k] = ej.e[k];
+    }
+    Amort.estado = E; Amort.pintarTodo(); Amort.calcular();
+  },
+
+  iniciar: function () {
+    Amort.estado = Amort.inicial(); Amort.pintarTodo();
+    $('#am-calcular').addEventListener('click', Amort.calcular);
+    $('#am-ejemplo').addEventListener('click', Amort.cargarEjemplo);
+    $('#am-limpiar').addEventListener('click', function () { Amort.estado = Amort.inicial(); Amort.pintarTodo(); $('#am-resultado').innerHTML = ''; });
+  }
+};
+
+/* ------------------------------------------------------------------
+   11.4 EDUCACIÓN FINANCIERA — TERCER CORTE
+   Todas las cifras de los ejemplos las calcula el motor en vivo, así
+   que siempre coinciden con lo que muestran los simuladores.
+   ------------------------------------------------------------------ */
+var EduC3 = {
+
+  cab: function (clase, titulo, bajada, formula) {
+    return '<div class="cab-leccion ' + clase + '"><p class="rotulo">Educación financiera · Tercer corte</p>' +
+      '<h2>' + titulo + '</h2><p class="bajada">' + bajada + '</p><div class="formula-cab">' + formula + '</div></div>';
+  },
+  conexion: function (titulo, texto) {
+    return '<div class="conexion c3"><b>' + titulo + '</b><p>' + texto + '</p></div>';
+  },
+  d: function (v) { return Fmt.dinero(v, 'COP'); },
+  t: function (x, dec) { return Fmt.tasa(x, dec === undefined ? 4 : dec); },
+  ea: function (v, p) { return M.Tasas.aEfectivaVencida({ valor: v, tipo: 'efectiva', periodo: 'anual', modalidad: 'vencida' }, p).valor; },
+
+  /* ============================ GRADIENTES ============================ */
+  gradientes: function () {
+    var d = EduC3.d, t = EduC3.t, G = M.Gradientes;
+    var iM = EduC3.ea(0.162, 'mensual');
+    var cre = G.calcular({ tipo: 'aritmetico', sentido: 'creciente', A1: 1000000, G: 80000, n: 12, i: iM });
+    var dec = G.calcular({ tipo: 'aritmetico', sentido: 'decreciente', A1: 1000000, G: 80000, n: 12, i: iM });
+    var anu = M.Anualidades.vp(1000000, iM, 12, 'vencida');
+    // Ejemplo resuelto: ahorro programado que sube con la inflación cada año
+    var iE = EduC3.ea(0.09, 'mensual');
+    var ej = G.calcular({ tipo: 'geometrico', sentido: 'creciente', A1: 300000, G: 0.05, n: 36, i: iE, cada: 12 });
+    var s12 = (Math.pow(1 + iE, 12) - 1) / iE;
+    var b1 = 300000 * s12, b2 = 315000 * s12, b3 = 330750 * s12;
+    // Error común: trasladar cuotas trimestrales con la tasa EA
+    var iT = EduC3.ea(0.10, 'trimestral');
+    var bien = G.calcular({ tipo: 'aritmetico', sentido: 'creciente', A1: 500000, G: 20000, n: 8, i: iT });
+    var mal = G.calcular({ tipo: 'aritmetico', sentido: 'creciente', A1: 500000, G: 20000, n: 8, i: 0.10 });
+
+    return EduC3.cab('gradientes', 'Gradientes: cuotas que cambian',
+      'Una serie de cuotas que no son iguales: suben o bajan siempre el mismo valor, o siempre el mismo porcentaje.',
+      'A<sub>k</sub> = A<sub>1</sub> + (k − 1)·G  ·  A<sub>k</sub> = A<sub>1</sub>·(1 + g)<sup>k − 1</sup>') +
+
+    Edu.b('Explicación sencilla', '<div class="cuento">' +
+      '<p>Imagina que tu abuela te da una mesada. El primer mes te da <b>$ 10.000</b>. Cada mes, como vas creciendo, te da ' +
+      '<b>$ 1.000 más</b>: $ 10.000, $ 11.000, $ 12.000, $ 13.000… Los escalones siempre miden lo mismo. Eso es un ' +
+      '<b>gradiente aritmético</b>.</p>' +
+      '<p>Tu tío, en cambio, te sube la mesada <b>un 10 %</b> cada mes: $ 10.000, $ 11.000, $ 12.100, $ 13.310… Los escalones ' +
+      'se van haciendo más grandes, porque el 10 % se calcula sobre una mesada cada vez mayor. Eso es un <b>gradiente geométrico</b>.</p>' +
+      '<p>Y si nadie te sube la mesada, siempre recibes lo mismo: eso es la anualidad que ya conocías. ' +
+      '<b>Una anualidad es un gradiente igual a cero.</b></p>' +
+      '<p class="cierre">Un gradiente es una escalera de pagos: o todos los escalones son iguales, o todos crecen en la misma proporción.</p></div>') +
+
+    Edu.b('¿Qué es un gradiente y por qué importa?',
+      '<p>Un <b>gradiente</b> es una serie de cuotas periódicas que <b>cambian período a período</b> siguiendo una regla fija. ' +
+      'El valor en que cambian se llama también gradiente: <b>G</b> si es en pesos, <b>g</b> si es en porcentaje.</p>' +
+      '<p><b>¿Por qué es importante?</b> Porque en la vida real muchas cuotas no son iguales:</p>' +
+      '<ul class="lista-pasos"><li><b>Ahorro que sube con la inflación.</b> Si ahorras siempre lo mismo, cada año ese ahorro compra menos. ' +
+      'Subirlo un porcentaje fijo cada año (gradiente geométrico) conserva su poder de compra.</li>' +
+      '<li><b>Créditos con cuota creciente.</b> Algunos créditos de vivienda empiezan con cuotas bajas que suben cada año, pensando en que ' +
+      'el sueldo también sube.</li>' +
+      '<li><b>Cuotas que bajan.</b> Un pago que disminuye un valor fijo cada período, por ejemplo cuando una parte del costo se va acabando.</li></ul>' +
+      '<p>Para decidir, hay que saber cuánto vale hoy toda la serie (valor presente) o cuánto se acumula al final (valor futuro).</p>') +
+
+    Edu.b('Gradiente aritmético y gradiente geométrico',
+      '<div class="rejilla-2"><div class="destaque" style="border-color:var(--c3)"><b>Aritmético: siempre el mismo valor en pesos</b>' +
+      '<p>A cada cuota se le <b>suma</b> (o resta) G.<br>A₂ = A₁ + G · A₃ = A₂ + G · … · Aₖ = A₁ + (k − 1)·G<br>' +
+      'Ejemplo: 1.000.000, 1.080.000, 1.160.000… (G = 80.000).</p></div>' +
+      '<div class="destaque" style="border-color:var(--c3)"><b>Geométrico: siempre el mismo porcentaje</b>' +
+      '<p>Cada cuota se <b>multiplica</b> por (1 + g).<br>A₂ = A₁·(1 + g) · A₃ = A₂·(1 + g) · … · Aₖ = A₁·(1 + g)^(k − 1)<br>' +
+      'Ejemplo: 1.000.000, 1.015.000, 1.030.225… (g = 1,5 %).</p></div></div>' +
+      '<p style="margin-top:14px">Truco para reconocerlos: si el enunciado da el cambio <b>en pesos</b>, es aritmético; si lo da <b>en ' +
+      'porcentaje</b>, es geométrico. En el geométrico hay una regla extra: <b>la tasa efectiva del período del gradiente debe ser ' +
+      'mayor que g</b>. Si no se cumple, FinanClic no calcula.</p>') +
+
+    Edu.b('Crecientes y decrecientes: ¿qué cambia en el resultado?',
+      '<p>El gradiente es <b>creciente</b> si suma (las cuotas suben) y <b>decreciente</b> si resta (las cuotas bajan). Con 12 cuotas ' +
+      'mensuales que empiezan en ' + d(1000000) + ', G = 80.000 y una tasa del 16,2 % EA:</p>' +
+      '<table class="tabla-simple"><thead><tr><th>Serie</th><th>Última cuota</th><th>Valor presente</th></tr></thead><tbody>' +
+      '<tr><td>Creciente (+ 80.000)</td><td>' + d(cre.ultimaCuota) + '</td><td><b>' + d(cre.vp) + '</b></td></tr>' +
+      '<tr><td>Sin gradiente (anualidad)</td><td>' + d(1000000) + '</td><td><b>' + d(anu) + '</b></td></tr>' +
+      '<tr><td>Decreciente (− 80.000)</td><td>' + d(dec.ultimaCuota) + '</td><td><b>' + d(dec.vp) + '</b></td></tr></tbody></table>' +
+      '<p style="margin-top:12px">El creciente vale más porque cada cuota es mayor; el decreciente, menos. Pero hay una regla que no se ' +
+      'negocia en el decreciente: <b>ninguna cuota puede llegar a cero ni ser negativa</b>. Con 13 cuotas que bajan 80.000 desde 1.000.000, ' +
+      'la última sería 40.000; con 14 sería −40.000, y eso no es una cuota. FinanClic no calcula y avisa.</p>') +
+
+    Edu.b('Cuando el gradiente no cambia cada período',
+      '<p>La cuota puede ser mensual y subir solo <b>una vez al año</b>. Entonces las cuotas 1 a 12 son iguales, el primer incremento ' +
+      'llega en la <b>cuota 13</b>, el segundo en la 25, y así. Si el enunciado no dice cada cuánto cambia, el gradiente cambia con cada cuota.</p>' +
+      '<div class="formula-caja">e(k) = parte entera de (k − 1) ÷ m       Aₖ = A₁ + e(k)·G       Aₖ = A₁·(1 + g)^e(k)</div>' +
+      '<p style="margin-top:12px">Aquí <b>m</b> es cuántas cuotas caben en el período del gradiente (12 si la cuota es mensual y el gradiente anual; ' +
+      '2 si la cuota es bimestral y el gradiente es cada 4 meses) y <b>e(k)</b> es cuántas veces ha cambiado la cuota cuando llega la cuota k. ' +
+      'En el geométrico, g se compara con la tasa efectiva <b>de ese período del gradiente</b>: (1 + i)^m − 1.</p>') +
+
+    Edu.b('Valor presente y valor futuro: cuota por cuota',
+      '<p>No hace falta una fórmula nueva. Se hace lo mismo que con un flujo del primer corte: <b>cada cuota se lleva al momento del cálculo ' +
+      'con interés compuesto, y se suman</b>.</p>' +
+      '<div class="rejilla-2"><div class="formula-caja">VP = Σ Aₖ ÷ (1 + i)^k</div><div class="formula-caja">VF = Σ Aₖ · (1 + i)^(n − k)</div></div>' +
+      '<p style="margin-top:12px">Cuando el gradiente cambia con cada cuota también hay fórmulas cerradas, que dan exactamente lo mismo que la suma ' +
+      '(FinanClic las muestra como comprobación):</p>' +
+      '<div class="formula-caja">Aritmético: VP = A₁·[1 − (1 + i)^−n] / i + (G / i)·{ [1 − (1 + i)^−n] / i − n·(1 + i)^−n }</div>' +
+      '<div class="formula-caja" style="margin-top:9px">Geométrico: VP = A₁·[1 − ((1 + g)/(1 + i))^n] / (i − g)        VF = VP·(1 + i)^n</div>' +
+      Edu.variables([
+        ['A₁', 'Primera cuota', 'El valor de la cuota del período 1. Todas las demás salen de ella.'],
+        ['G · g', 'Gradiente', 'G en pesos (aritmético), g en porcentaje (geométrico). Con signo menos si es decreciente.'],
+        ['i', 'Tasa efectiva vencida del período de la cuota', 'Si te dan otra tasa, primero se convierte con la calculadora de tasas.'],
+        ['n · k', 'Número de cuotas · cuota k', 'Los gradientes de este corte son vencidos: la cuota k cae en el período k.'],
+        ['m', 'Cuotas por período del gradiente', '1 si cambia con cada cuota; 12 si la cuota es mensual y el gradiente es anual.'],
+        ['VP · VF', 'Valor presente · futuro', 'Toda la serie en el período 0, o toda la serie en el período n.']
+      ])) +
+
+    Edu.b('Un ejemplo práctico resuelto: ahorro programado que sube cada año', '<div class="enunciado"><b>Enunciado.</b> Daniela abre un ' +
+      'ahorro programado en un fondo que paga <b>9 % EA</b>. Aporta <b>$ 300.000 cada mes</b> durante <b>3 años</b> y, para que la inflación no ' +
+      'se coma su ahorro, sube el aporte un <b>5 % cada año</b>. ¿Cuánto tendrá al final?</div><ol class="pasos-ej">' +
+      '<li><b>Identifica el gradiente.</b> El aporte sube un porcentaje: es <b>geométrico creciente</b>, g = 5 %. La cuota es mensual y ' +
+      'el gradiente es anual, así que cambia cada <b>m = 12</b> cuotas. n = 3 × 12 = 36 cuotas vencidas.</li>' +
+      '<li><b>Convierte la tasa al período de la cuota.</b> i = (1 + 9 %)^(1/12) − 1 = <b>' + t(iE) + ' efectiva mensual</b>.</li>' +
+      '<li><b>Revisa la condición del geométrico.</b> La tasa del período del gradiente (anual) es 9 % y es mayor que g = 5 %. ✓</li>' +
+      '<li><b>Escribe las cuotas.</b> Meses 1 a 12: $ 300.000. Meses 13 a 24: 300.000 × 1,05 = $ 315.000. Meses 25 a 36: 315.000 × 1,05 = $ 330.750.</li>' +
+      '<li><b>Lleva cada aporte al mes 36 con interés compuesto y suma.</b> Cada bloque de 12 aportes iguales es una anualidad vencida: ' +
+      'su VF dentro del año es A·[(1 + i)^12 − 1]/i = A × ' + Fmt.numero(s12, 6) + '.<br>' +
+      'Año 1: ' + Fmt.numero(b1) + ' × (1 + i)^24 = ' + Fmt.numero(b1 * Math.pow(1 + iE, 24)) + '<br>' +
+      'Año 2: ' + Fmt.numero(b2) + ' × (1 + i)^12 = ' + Fmt.numero(b2 * Math.pow(1 + iE, 12)) + '<br>' +
+      'Año 3: ' + Fmt.numero(b3) + ' × (1 + i)^0 = ' + Fmt.numero(b3) + '</li>' +
+      '<li><b>Suma.</b> VF = <b>' + d(ej.vf) + '</b>. De su bolsillo salieron ' + d(ej.totalNominal) + '.</li></ol>' +
+      '<div class="respuesta-ej"><span class="rotulo">Respuesta</span>Daniela tendrá <b>' + d(ej.vf) + '</b>. Los ' +
+      d(ej.vf - ej.totalNominal) + ' de diferencia los puso el interés compuesto. Hoy, toda esa serie de aportes vale ' + d(ej.vp) + '.</div>') +
+
+    '<div class="error-comun"><h4>Error común: trasladar las cuotas con una tasa de otro período</h4>' +
+      '<p>Ocho cuotas trimestrales que empiezan en 500.000 y suben 20.000, con una tasa del 10 % EA. Si se trasladan con (1 + 10 %)^(n − k), ' +
+      'como si cada trimestre fuera un año, el resultado se infla.</p>' +
+      '<div class="mal-bien"><div class="mal"><span class="etiqueta-mb">Incorrecto</span><span class="tachado">i = 10 % por trimestre → VF = ' +
+      Fmt.numero(mal.vf) + '</span></div><div class="bien"><span class="etiqueta-mb">Correcto</span>i = (1,10)^(1/4) − 1 = ' + t(iT) +
+      ' ET → VF = ' + Fmt.numero(bien.vf) + '</div></div></div>' +
+
+    Edu.b('¿En qué se diferencia de lo que ya conocías?',
+      '<table class="tabla-simple"><thead><tr><th>Concepto</th><th>Uno</th><th>El otro</th></tr></thead><tbody>' +
+      '<tr><td>Gradiente vs. anualidad</td><td>Gradiente: la cuota cambia con una regla fija</td><td>Anualidad: todas las cuotas iguales (gradiente = 0)</td></tr>' +
+      '<tr><td>Aritmético vs. geométrico</td><td>Aritmético: suma un valor fijo en pesos (G)</td><td>Geométrico: multiplica por un porcentaje fijo (1 + g); exige i &gt; g</td></tr>' +
+      '<tr><td>Creciente vs. decreciente</td><td>Creciente: el gradiente suma; VP mayor</td><td>Decreciente: el gradiente resta; VP menor; ninguna cuota puede llegar a 0</td></tr>' +
+      '<tr><td>Cambio cada cuota vs. cada m cuotas</td><td>e(k) = k − 1</td><td>e(k) = parte entera de (k − 1)/m; primer cambio en la cuota m + 1</td></tr>' +
+      '</tbody></table>' +
+      EduC3.conexion('Conexión con el primer y el segundo corte',
+        'Un gradiente es <b>una anualidad cuya cuota cambia</b> (segundo corte): si el gradiente es cero, el resultado es exactamente el de una ' +
+        'anualidad vencida. Cada cuota se traslada con <b>interés compuesto</b>, VF = VP·(1 + i)^n, como un flujo del primer corte. Y la tasa ' +
+        'que entra al cálculo es siempre la <b>efectiva vencida del período de la cuota</b>, obtenida con la <b>conversión de tasas</b> del ' +
+        'segundo corte, sin importar cómo la escriba el usuario.')) + '';
+  },
+
+  /* ============================ PERPETUIDADES ============================ */
+  perpetuidades: function () {
+    var d = EduC3.d, t = EduC3.t, P = M.Perpetuidades;
+    var loc = P.calcular({ tipo: 'constante', A: 1000000, i: 0.01 });
+    var encoge = [1, 12, 60, 120, 300, 600].map(function (k) { return [k, 1000000 / Math.pow(1.01, k)]; });
+    var iS = EduC3.ea(0.10, 'semestral');
+    var fondo = P.calcular({ tipo: 'geometrico', A: 5000000, G: 0.02, i: iS });
+    var iM = EduC3.ea(0.1135, 'mensual');
+    var ar = P.calcular({ tipo: 'aritmetico', A: 150000, G: 5000, i: iM });
+    var a100 = M.Anualidades.vp(1000000, 0.01, 100, 'vencida'), a500 = M.Anualidades.vp(1000000, 0.01, 500, 'vencida');
+
+    return EduC3.cab('perpetuidades', 'Perpetuidades: pagos que nunca terminan',
+      'Una serie de pagos que no se acaba. Aunque los pagos sean infinitos, su valor hoy es un número finito.',
+      'VP = A / i   ·   VP = A / i + G / i²   ·   VP = A / (i − g)') +
+
+    Edu.b('Explicación sencilla', '<div class="cuento">' +
+      '<p>Imagina que tienes un local que te paga <b>$ 1.000.000 de arriendo cada mes, para siempre</b>. ¿Cuánto vale hoy?</p>' +
+      '<p>Uno pensaría que infinito, porque son infinitos pagos. Pero no: un millón que vas a recibir dentro de 50 años hoy vale casi nada. ' +
+      'El interés compuesto lo va encogiendo, mes a mes, hasta volverlo una monedita. Los pagos lejanos casi no suman.</p>' +
+      '<p>Si la tasa es del <b>1 % efectivo mensual</b>, todos esos pagos encogidos suman exactamente <b>' + d(loc.vp) + '</b>. Y tiene sentido: ' +
+      'si pones ' + d(loc.vp) + ' en el banco al 1 % mensual, cada mes te pagan ' + d(1000000) + ' de intereses y tu plata nunca se gasta.</p>' +
+      '<p class="cierre">Una perpetuidad vale lo que tendrías que guardar hoy para que solo los intereses paguen la cuota, para siempre.</p></div>') +
+
+    Edu.b('¿Qué es una perpetuidad y por qué importa?',
+      '<p>Una <b>perpetuidad</b> es una serie de pagos periódicos que <b>no termina</b>. Es una anualidad con n infinito. Ejemplos reales:</p>' +
+      '<ul class="lista-pasos"><li><b>Un local o un apartamento en arriendo</b>, que genera renta mientras exista.</li>' +
+      '<li><b>Un fondo de dotación</b>: una universidad o una fundación guarda un capital y reparte solo los rendimientos (becas, premios) ' +
+      'sin tocar el capital.</li><li><b>Una inversión que reparte rendimientos de forma indefinida</b>, como acciones que pagan dividendos.</li></ul>' +
+      '<p><b>¿Por qué es importante?</b> Porque responde la pregunta clave antes de comprar algo que renta: <b>¿cuánto vale hoy?</b> Si te ' +
+      'piden más que el valor presente de la perpetuidad, estás pagando de más.</p>') +
+
+    Edu.b('¿Por qué infinitos pagos tienen un valor presente finito?',
+      '<p>Esto es lo que más sorprende, así que vamos despacio. Cada pago se trae a hoy dividiendo entre (1 + i)^k. Mientras más lejos ' +
+      'está el pago, más grande es ese número y más pequeño queda el pago:</p>' +
+      '<table class="tabla-simple"><thead><tr><th>$ 1.000.000 que llegan en el mes…</th><th>Hoy valen (al 1 % mensual)</th></tr></thead><tbody>' +
+      encoge.map(function (x) { return '<tr><td>' + x[0] + (x[0] >= 12 ? ' (' + Fmt.numero(x[0] / 12, x[0] % 12 ? 1 : 0) + (x[0] === 12 ? ' año)' : ' años)') : '') + '</td><td>' + d(x[1]) + '</td></tr>'; }).join('') +
+      '</tbody></table>' +
+      '<p style="margin-top:12px">Los pagos se encogen tan rápido que la suma se va frenando: los primeros 100 pagos ya valen ' + d(a100) +
+      ', los primeros 500 valen ' + d(a500) + ', y por más pagos que agregues nunca pasa de ' + d(loc.vp) + '. Matemáticamente, en la anualidad ' +
+      'VP = A·[1 − (1 + i)^−n] / i, el término (1 + i)^−n se vuelve cero cuando n crece sin fin, y queda:</p>' +
+      '<div class="formula-caja">VP = A · [1 − 0] / i = A / i</div>') +
+
+    Edu.b('¿Por qué una perpetuidad no tiene valor futuro?',
+      '<p>El valor futuro se mide <b>en el último pago</b>. En una perpetuidad no hay último pago: siempre viene otro. Si intentaras sumar ' +
+      'todos los pagos llevados "al final", la suma no se detendría nunca: sería infinita. Por eso <b>de una perpetuidad solo se calcula el ' +
+      'valor presente</b>, también cuando tiene gradiente. FinanClic ni siquiera ofrece la opción.</p>') +
+
+    Edu.b('Perpetuidades con gradiente',
+      '<div class="rejilla-2"><div class="destaque" style="border-color:var(--c3)"><b>Con gradiente aritmético</b>' +
+      '<p>Cada pago sube un valor fijo G.</p><div class="formula-caja" style="margin-top:8px">VP = A / i + G / i²</div></div>' +
+      '<div class="destaque" style="border-color:var(--c3)"><b>Con gradiente geométrico</b>' +
+      '<p>Cada pago sube un porcentaje fijo g.</p><div class="formula-caja" style="margin-top:8px">VP = A / (i − g),  con i &gt; g</div></div></div>' +
+      '<p style="margin-top:14px"><b>¿Por qué en el geométrico la tasa tiene que ser mayor que el gradiente?</b> Porque hay dos fuerzas peleando: ' +
+      'el gradiente hace crecer el pago un g por período y el interés lo encoge un i por período. Si i &gt; g, gana el interés: los pagos lejanos, ' +
+      'traídos a hoy, se hacen cada vez más pequeños y la suma se frena. Si g ≥ i, cada pago traído a hoy vale igual o más que el anterior: la ' +
+      'suma crece sin fin y el valor presente sería infinito. La fórmula también lo avisa: con i = 1,5 % y g = 3 % daría 1.000 ÷ (−1,5 %), un valor ' +
+      'negativo que no tiene sentido. El gradiente de una perpetuidad, además, siempre es positivo.</p>' +
+      '<p><b>Cuando el gradiente no se aplica en cada pago</b> (pagos bimestrales con gradiente cada 4 meses), cada bloque de m pagos iguales se ' +
+      'junta primero en un solo valor con la fórmula de anualidades, y luego se usa la tasa del período del gradiente, J = (1 + i)^m − 1:</p>' +
+      '<div class="formula-caja">VP = A / i + G / (i·J)        VP = (A·J / i) / (J − g),  con J &gt; g</div>' +
+      Edu.variables([
+        ['A', 'Pago periódico', 'El primer pago. En la constante, todos son iguales.'],
+        ['i', 'Tasa efectiva vencida del período del pago', 'Se convierte primero con la calculadora de tasas.'],
+        ['G · g', 'Gradiente', 'G en pesos, g en porcentaje. Siempre positivo.'],
+        ['J', 'Tasa del período del gradiente', '(1 + i)^m − 1. Si el gradiente se aplica en cada pago, J = i.']
+      ])) +
+
+    Edu.b('Un ejemplo práctico resuelto: un fondo de becas', '<div class="enunciado"><b>Enunciado.</b> Una fundación de Medellín quiere ' +
+      'entregar becas por <b>$ 5.000.000 cada semestre, para siempre</b>, y que el valor suba un <b>2 % cada semestre</b> para seguir el costo de ' +
+      'la matrícula. El dinero se invierte al <b>10 % EA</b>. ¿Cuánto debe donar hoy?</div><ol class="pasos-ej">' +
+      '<li><b>Identifica el tipo.</b> Pagos semestrales para siempre que suben un porcentaje: <b>perpetuidad con gradiente geométrico</b>, g = 2 %.</li>' +
+      '<li><b>Convierte la tasa al período del pago.</b> i = (1 + 10 %)^(1/2) − 1 = <b>' + t(iS) + ' efectiva semestral</b>.</li>' +
+      '<li><b>Revisa la condición.</b> i = ' + t(iS, 2) + ' es mayor que g = 2 %. ✓ Se puede calcular.</li>' +
+      '<li><b>Aplica la fórmula.</b> VP = 5.000.000 ÷ (' + Fmt.numero(iS, 6) + ' − 0,02) = <b>' + d(fondo.vp) + '</b></li></ol>' +
+      '<div class="respuesta-ej"><span class="rotulo">Respuesta</span>La fundación debe donar <b>' + d(fondo.vp) + '</b>. Con eso, los ' +
+      'rendimientos alcanzan para pagar becas que crecen 2 % cada semestre, sin acabarse nunca.</div>' +
+      '<p style="margin-top:14px">Otro ejemplo de clase: una perpetuidad de $ 150.000 mensuales con gradiente aritmético de $ 5.000 y 11,35 % EA. ' +
+      'i = ' + t(iM) + ' EM; VP = 150.000 ÷ i + 5.000 ÷ i² = ' + Fmt.numero(ar.partes.cuotas) + ' + ' + Fmt.numero(ar.partes.gradiente) + ' = <b>' +
+      d(ar.vp) + '</b>.</p>') +
+
+    Edu.b('¿En qué se diferencia de lo que ya conocías?',
+      '<table class="tabla-simple"><thead><tr><th>Concepto</th><th>Uno</th><th>El otro</th></tr></thead><tbody>' +
+      '<tr><td>Perpetuidad vs. anualidad</td><td>Perpetuidad: n infinito, solo valor presente</td><td>Anualidad: n cuotas, tiene VP y VF</td></tr>' +
+      '<tr><td>Constante vs. con gradiente</td><td>Constante: A / i</td><td>Con gradiente: se suma el efecto de G (G / i²) o se resta g en el denominador</td></tr>' +
+      '<tr><td>Aritmética vs. geométrica</td><td>Aritmética: siempre tiene valor finito si i &gt; 0</td><td>Geométrica: solo si i &gt; g</td></tr>' +
+      '</tbody></table>' +
+      EduC3.conexion('Conexión con el primer y el segundo corte',
+        'Una perpetuidad es <b>una anualidad que nunca termina</b> (segundo corte): su fórmula sale de la de la anualidad vencida haciendo que n ' +
+        'crezca sin fin. Cada pago se trae a hoy con <b>interés compuesto</b>, VP = VF / (1 + i)^k, del primer corte; por eso los pagos lejanos se ' +
+        'encogen. Y la tasa que entra es siempre la <b>efectiva vencida del período del pago</b>, obtenida con la <b>conversión de tasas</b>.')) + '';
+  },
+
+  /* ============================ AMORTIZACIÓN ============================ */
+  amortizacion: function () {
+    var d = EduC3.d, t = EduC3.t, N = Fmt.numero, A = M.Amortizacion;
+    var mini = A.tabla({ sistema: 'frances', monto: 1000000, n: 3, i: 0.02, periodosPorAnio: 12 });
+    var iC = M.Tasas.aEfectivaVencida({ valor: 0.1672, tipo: 'nominal', periodo: 'cuatrimestral', modalidad: 'anticipada' }, 'mensual').valor;
+    var comp = A.comparar({ monto: 1000000, n: 24, i: iC, periodosPorAnio: 12 });
+    // vivienda
+    var iV = EduC3.ea(0.12, 'mensual');
+    var viv = A.tabla({ sistema: 'frances', monto: 200000000, n: 180, i: iV, otros: 45000, periodosPorAnio: 12 });
+    var f1 = viv.filas[1], f2 = viv.filas[2];
+    var cuotaSin = A.pagoFijo(iV, 180, 200000000, 0);
+    // eventos
+    var iB = EduC3.ea(0.2289, 'mensual');
+    var abo = A.tabla({ sistema: 'frances', monto: 2800000, n: 36, i: iB, abonos: [{ periodo: 14, monto: 500000 }], periodosPorAnio: 12 });
+    var cc = A.tabla({ sistema: 'frances', monto: 2800000, n: 36, i: iB, compra: { desde: 16, i: EduC3.ea(0.2131, 'mensual') }, periodosPorAnio: 12 });
+    var gr = A.tabla({ sistema: 'frances', monto: 560000000, n: 264, i: EduC3.ea(0.1356, 'mensual'), gracia: { periodos: 24, tipo: 'sinIntereses' }, periodosPorAnio: 12 });
+    // leasing
+    var iL = EduC3.ea(0.13, 'mensual');
+    var lea = A.tabla({ sistema: 'leasing', monto: 120000000, n: 60, i: iL, opcionCompra: 0.10, periodosPorAnio: 12 });
+    var miniTabla = '<table class="tabla-simple"><thead><tr><th>n</th><th>Cuota</th><th>Interés</th><th>Abono a capital</th><th>Saldo</th></tr></thead><tbody>' +
+      mini.filas.map(function (f) {
+        return '<tr><td>' + f.n + '</td><td>' + (f.n ? N(f.cuota) : '—') + '</td><td>' + (f.n ? N(f.interes) : '—') + '</td><td>' +
+          (f.n ? N(f.abono) : '—') + '</td><td>' + N(Math.abs(f.saldo) < 0.005 ? 0 : f.saldo) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+
+    return EduC3.cab('amortizacion', 'Sistemas de amortización: a dónde va cada peso',
+      'Cómo se paga un crédito período a período: cuánto de cada cuota va a intereses, cuánto a la deuda y cuánto se debe todavía.',
+      'Cuota = Interés + Abono a capital + Otros   ·   Interés = Saldo<sub>t−1</sub> · i') +
+
+    Edu.b('Explicación sencilla', '<div class="cuento">' +
+      '<p>Tu hermana mayor te presta <b>$ 1.000.000</b> para una bicicleta, y le pagas un poquito cada mes. Pero ella te cobra un "alquiler" ' +
+      'por usar su plata: el <b>2 % de lo que le debas</b> ese mes.</p>' +
+      '<p>Cada vez que le pagas, tu pago se parte en dos pedazos. Primero se paga el alquiler del mes (el <b>interés</b>). Lo que sobra sí ' +
+      'baja tu deuda (el <b>abono a capital</b>). Como cada mes debes menos, el alquiler es más pequeño, y cada vez sobra más para bajar la deuda.</p>' +
+      '<p>Si además ella te cobra $ 5.000 al mes por "guardarte la bici" (un seguro), eso también sale de tu pago, pero no baja la deuda: son ' +
+      '<b>otros costos</b>.</p>' +
+      '<p class="cierre">Amortizar es ir matando la deuda poco a poco. La tabla de amortización es el cuaderno donde se anota cada pedazo.</p></div>') +
+
+    Edu.b('¿Qué es amortizar y qué es una tabla de amortización?',
+      '<p><b>Amortizar</b> es pagar una deuda poco a poco, de forma que el saldo va bajando hasta llegar a cero. La <b>tabla de amortización</b> ' +
+      'muestra, período a período, a dónde va cada peso de la cuota y cuánto se debe después de cada pago. Sus columnas son:</p>' +
+      Edu.variables([
+        ['n', 'Período', '0 es el desembolso (cuando recibes el dinero); 1 en adelante son las cuotas.'],
+        ['Cuota', 'Lo que pagas', 'Interés + abono a capital + otros. Cómo se calcula depende del sistema.'],
+        ['Interés', 'El costo del dinero', 'Saldo del período anterior × tasa periódica. Es interés compuesto.'],
+        ['Otros', 'Seguros, cuota de manejo', 'Se suman a la cuota y se restan del abono: no bajan la deuda.'],
+        ['Abono a capital', 'Lo que de verdad baja la deuda', 'Cuota − interés − otros.'],
+        ['Saldo', 'Lo que todavía debes', 'Saldo anterior − abono a capital. Al final debe ser 0 (en el leasing, la opción de compra).']
+      ]) +
+      '<p style="margin-top:14px">Ejemplo mínimo: ' + d(1000000) + ' a 3 cuotas mensuales con 2 % EM, sistema francés:</p>' + miniTabla +
+      '<p style="margin-top:12px"><b>¿Por qué es importante?</b> Porque es la respuesta a la pregunta más frecuente de los clientes: <b>de cada ' +
+      'cuota que pago, ¿cuánto va a intereses, cuánto a capital y cuánto debo todavía?</b> Sin la tabla, un crédito es una caja negra.</p>') +
+
+    Edu.b('Los tres sistemas',
+      '<div class="rejilla-3"><div class="destaque" style="border-color:var(--c3)"><b>Francés: cuota fija</b><p>Todas las cuotas son iguales. ' +
+      'La cuota es una <b>anualidad vencida</b>:</p><div class="formula-caja" style="margin:8px 0;font-size:13.5px">A = VP·i(1 + i)^n / [(1 + i)^n − 1]</div>' +
+      '<p>En Excel: =PAGO(i; n; −VP). Al inicio casi toda la cuota es interés; al final, casi toda es capital.</p></div>' +
+      '<div class="destaque" style="border-color:var(--c3)"><b>Alemán: abono fijo a capital</b><p>El abono a capital es igual siempre:</p>' +
+      '<div class="formula-caja" style="margin:8px 0;font-size:13.5px">Abono = VP / n</div><p>Cuota = interés + abono + otros. Como el saldo ' +
+      'baja, el interés baja y <b>la cuota disminuye</b> con el tiempo.</p></div>' +
+      '<div class="destaque" style="border-color:var(--c3)"><b>Americano (balloon payment)</b><p><b>Con pago de intereses:</b> cada período ' +
+      'se pagan solo los intereses y el capital se paga entero en la última cuota.</p><p><b>Sin pago de intereses:</b> no se paga nada; los ' +
+      'intereses se suman al saldo período a período y al final se paga todo: VP·(1 + i)^n.</p></div></div>' +
+      '<p style="margin-top:14px"><b>¿Qué implica no pagar los intereses hasta el final?</b> Que los intereses no pagados se vuelven deuda y ' +
+      '<b>generan más intereses</b>: es interés compuesto trabajando en tu contra. Por eso el americano sin intereses es el que más intereses ' +
+      'paga en total y el que deja un pago final más grande.</p>') +
+
+    Edu.b('Comparación entre sistemas', '<p>El mismo crédito: ' + d(1000000) + ' a 24 meses con 16,72 % NACA (' + t(iC) + ' EM).</p>' +
+      '<table class="tabla-simple"><thead><tr><th>Sistema</th><th>Primera cuota</th><th>Última cuota</th><th>Total intereses</th><th>Total pagado</th></tr></thead><tbody>' +
+      comp.map(function (c) {
+        return '<tr><td>' + Amort.NOMBRES[c.sistema] + '</td><td>' + d(c.primeraCuota) + '</td><td>' + d(c.ultimaCuota) + '</td><td><b>' +
+          d(c.intereses) + '</b></td><td>' + d(c.totalPagado) + '</td></tr>';
+      }).join('') + '</tbody></table>' +
+      '<ul class="lista-pasos" style="margin-top:12px"><li><b>Menos intereses en total:</b> el alemán, porque abona más capital desde el principio ' +
+      'y la deuda baja más rápido.</li><li><b>Primera cuota más baja:</b> el americano (y, sin pagar intereses, ninguna hasta el final).</li>' +
+      '<li><b>¿Cuál conviene?</b> Alemán: a quien hoy tiene buen flujo de caja y quiere pagar menos. Francés: a quien necesita una cuota estable para ' +
+      'presupuestar (un asalariado). Americano: a quien espera un ingreso grande al final (una cosecha, la venta de un inmueble).</li></ul>') +
+
+    Edu.b('Otros costos y costo efectivo anual real',
+      '<p>Un seguro o una cuota de manejo se suman a la cuota, pero no bajan la deuda. Resultado: pagas más por el mismo dinero, así que el ' +
+      'crédito <b>cuesta más que su tasa</b>. Para saber cuánto cuesta de verdad:</p><ol class="lista-pasos">' +
+      '<li>Arma los <b>flujos de efectivo</b>: el desembolso en positivo (lo recibes) y cada cuota en negativo (la pagas).</li>' +
+      '<li>Halla la <b>TIR</b>: la tasa periódica que hace que todos esos flujos valgan cero hoy. Es el costo periódico real.</li>' +
+      '<li>Conviértela a <b>efectiva anual</b>: (1 + TIR)^(cuotas por año) − 1.</li></ol>' +
+      '<p>Ejemplo: un crédito de vivienda de ' + d(200000000) + ' a 15 años con 12 % EA. Sin seguro, la cuota sería ' + d(cuotaSin) +
+      '; con un seguro de ' + d(45000) + ' al mes, la cuota es ' + d(viv.filas[1].cuota) + ' y el costo real sube de 12,00 % a <b>' +
+      t(viv.costoEA, 2) + ' EA</b>.</p>') +
+
+    Edu.b('Cuando algo cambia a mitad del crédito',
+      '<div class="rejilla-3"><div class="destaque"><b>Abono extraordinario a capital</b><p>Un pago extra que va todo a capital. Con menos ' +
+      'deuda hay menos intereses. Si se mantiene el plazo, la cuota se recalcula con el saldo y las cuotas que faltan. Ejemplo: una compra de ' +
+      d(2800000) + ' a 36 meses con 22,89 % EA y un abono de ' + d(500000) + ' en la cuota 14: la cuota pasa de ' + d(abo.filas[1].cuota) + ' a <b>' +
+      d(abo.filas[15].cuota) + '</b>.</p></div>' +
+      '<div class="destaque"><b>Compra de cartera</b><p>Otro banco le paga la deuda al primero y desde una cuota cobra una tasa mejor. El saldo ' +
+      'se vuelve el nuevo monto y la cuota se recalcula con la tasa nueva. Mismo crédito, desde la cuota 16 al 21,31 % EA: la cuota baja de ' +
+      d(cc.filas[1].cuota) + ' a <b>' + d(cc.filas[16].cuota) + '</b>.</p></div>' +
+      '<div class="destaque"><b>Periodo de gracia al inicio</b><p>Unos períodos sin abonar capital, y después cuota fija. <b>Sin pago de ' +
+      'intereses</b>, la deuda crece; <b>con pago de intereses</b>, se queda igual. El plazo total incluye la gracia. Apartamento de ' +
+      d(560000000) + ' con 2 años de gracia sin pagar y 20 años de cuotas al 13,56 % EA: el saldo llega a ' + d(gr.filas[24].saldo) +
+      ' y la cuota es <b>' + d(gr.filas[25].cuota) + '</b>.</p></div></div>') +
+
+    Edu.b('Leasing: cuando el saldo final no es cero',
+      '<p>En el <b>leasing financiero</b> el banco compra el bien y te lo arrienda. Al final tienes una <b>opción de compra</b>: pagas un ' +
+      'porcentaje del valor y el bien queda tuyo. Por eso la tabla <b>no termina en cero</b>: termina en el valor de la opción de compra, ' +
+      'que se paga aparte si se ejerce. La cuota se calcula con la opción como valor futuro:</p>' +
+      '<div class="formula-caja">A = (VP·(1 + i)^n − VF) · i / ((1 + i)^n − 1)        En Excel: =PAGO(i; n; −VP; VF)</div>' +
+      '<p style="margin-top:12px">Ejemplo: una empresa toma en leasing un vehículo de ' + d(120000000) + ' a 5 años, cuotas mensuales, 13 % EA ' +
+      'y opción de compra del 10 % (' + d(12000000) + '). i = ' + t(iL) + ' EM; cuota = <b>' + d(lea.filas[1].cuota) + '</b>; la tabla termina con ' +
+      'saldo de ' + d(lea.saldoFinal) + '. El leasing operativo, en cambio, casi nunca se ejerce: es un arriendo.</p>') +
+
+    Edu.b('Un ejemplo práctico resuelto: crédito de vivienda', '<div class="enunciado"><b>Enunciado.</b> Una familia de Bogotá toma un crédito ' +
+      'de vivienda por <b>' + d(200000000) + '</b> a <b>15 años</b> con cuotas mensuales, tasa del <b>12 % EA</b> y un seguro de vida de <b>' +
+      d(45000) + ' al mes</b>, por el sistema francés. Construye las dos primeras filas y halla el costo real.</div><ol class="pasos-ej">' +
+      '<li><b>Convierte la tasa al período de la cuota.</b> i = (1 + 12 %)^(1/12) − 1 = <b>' + t(iV, 6) + ' EM</b>. n = 15 × 12 = 180.</li>' +
+      '<li><b>Calcula la cuota fija (anualidad vencida).</b> A = 200.000.000 × i(1 + i)^180 / [(1 + i)^180 − 1] = ' + N(cuotaSin) +
+      '. Con el seguro: cuota = ' + N(cuotaSin) + ' + 45.000 = <b>' + N(f1.cuota) + '</b>.</li>' +
+      '<li><b>Fila 1.</b> Interés = 200.000.000 × ' + t(iV, 6) + ' = ' + N(f1.interes) + '. Abono = ' + N(f1.cuota) + ' − ' + N(f1.interes) +
+      ' − 45.000 = ' + N(f1.abono) + '. Saldo = 200.000.000 − ' + N(f1.abono) + ' = <b>' + N(f1.saldo) + '</b>.</li>' +
+      '<li><b>Fila 2.</b> Interés = ' + N(f1.saldo) + ' × i = ' + N(f2.interes) + ' (un poco menor, porque se debe menos). Abono = ' + N(f2.abono) +
+      '. Saldo = <b>' + N(f2.saldo) + '</b>.</li>' +
+      '<li><b>Sigue igual hasta la fila 180</b>, donde el saldo llega a 0. En total se pagan ' + d(viv.totales.interes) + ' de intereses y ' +
+      d(viv.totales.otros) + ' de seguro.</li>' +
+      '<li><b>Costo real.</b> Flujos: +200.000.000 en 0 y −' + N(f1.cuota) + ' en cada mes. TIR = ' + t(viv.tirPeriodica, 6) + ' mensual → (1 + TIR)^12 − 1 = <b>' +
+      t(viv.costoEA, 2) + ' EA</b>.</li></ol>' +
+      '<div class="respuesta-ej"><span class="rotulo">Respuesta</span>La cuota mensual es <b>' + d(f1.cuota) + '</b>. En la primera cuota, ' +
+      Fmt.numero(f1.interes / f1.cuota * 100, 1) + ' % se va a intereses y solo ' + Fmt.numero(f1.abono / f1.cuota * 100, 1) + ' % baja la deuda. ' +
+      'Aunque la tasa es 12 % EA, el crédito cuesta en realidad <b>' + t(viv.costoEA, 2) + ' EA</b> por el seguro.</div>') +
+
+    '<div class="error-comun"><h4>Error común: calcular el interés sobre el monto inicial</h4>' +
+      '<p>El interés de cada período se calcula sobre el <b>saldo del período anterior</b>, no sobre lo que se prestó al principio. Calcularlo ' +
+      'siempre sobre el monto inicial es interés simple, y la tabla no cuadraría: el saldo final no daría cero.</p>' +
+      '<div class="mal-bien"><div class="mal"><span class="etiqueta-mb">Incorrecto</span><span class="tachado">Interés cuota 2 = 200.000.000 × i = ' +
+      N(200000000 * iV) + '</span></div><div class="bien"><span class="etiqueta-mb">Correcto</span>Interés cuota 2 = ' + N(f1.saldo) + ' × i = ' +
+      N(f2.interes) + '</div></div></div>' +
+
+    Edu.b('¿En qué se diferencia de lo que ya conocías?',
+      '<table class="tabla-simple"><thead><tr><th></th><th>Francés</th><th>Alemán</th><th>Americano</th></tr></thead><tbody>' +
+      '<tr><td>Qué es fijo</td><td>La cuota</td><td>El abono a capital</td><td>Nada se abona hasta el final</td></tr>' +
+      '<tr><td>Cuota</td><td>Igual siempre</td><td>Baja con el tiempo</td><td>Solo intereses (o nada) y un pago final grande</td></tr>' +
+      '<tr><td>Intereses totales</td><td>Intermedios</td><td>Los menores</td><td>Los mayores (sobre todo sin pagar intereses)</td></tr>' +
+      '<tr><td>Saldo final</td><td colspan="3">Siempre 0. La única excepción es el leasing: termina en la opción de compra.</td></tr>' +
+      '</tbody></table>' +
+      EduC3.conexion('Conexión con el primer y el segundo corte: aquí converge todo el semestre',
+        'La cuota del sistema francés es <b>una anualidad vencida</b> del segundo corte. El interés de cada período es <b>interés compuesto</b> ' +
+        'del primer corte: saldo anterior por la tasa periódica, y lo que no se paga se suma al saldo. La tasa llega convertida con la ' +
+        '<b>conversión de tasas</b>: la que entra a la tabla es siempre la efectiva vencida del período de la cuota. Y el costo real se ' +
+        'expresa como una <b>tasa efectiva anual</b>. Si cualquiera de esas piezas falla, la tabla sale mal.')) + '';
+  }
+};
+
+/* ------------------------------------------------------------------
+   11.5 ARRANQUE DEL TERCER CORTE
+   ------------------------------------------------------------------ */
+var Corte3 = {
+  TARJETAS: [
+    { id: 'gradientes', titulo: 'Gradientes', formula: 'A<sub>k</sub> = A<sub>1</sub> + (k−1)·G · A<sub>1</sub>(1+g)<sup>k−1</sup>',
+      texto: 'Cuotas que suben o bajan un valor fijo o un porcentaje fijo, también cada cierto tiempo.', ir: 'gradientes', boton: 'Simular un gradiente' },
+    { id: 'perpetuidades', titulo: 'Perpetuidades', formula: 'VP = A / i · VP = A / (i − g)',
+      texto: 'Pagos que nunca terminan. Por qué infinitos pagos valen una cantidad finita.', ir: 'perpetuidades', boton: 'Simular una perpetuidad' },
+    { id: 'amortizacion', titulo: 'Sistemas de amortización', formula: 'Cuota = Interés + Abono + Otros',
+      texto: 'Francés, alemán y americano; costo real, gracia, abonos, compra de cartera y leasing.', ir: 'amortizacion', boton: 'Armar una tabla de amortización' }
+  ],
+
+  iniciar: function () {
+    Edu.gradientes = EduC3.gradientes;
+    Edu.perpetuidades = EduC3.perpetuidades;
+    Edu.amortizacion = EduC3.amortizacion;
+    // Las lecciones nuevas llevan su botón al simulador del tercer corte
+    var abrirOriginal = Edu.abrir;
+    Edu.abrir = function (clave) {
+      abrirOriginal(clave);
+      var tj = Corte3.TARJETAS.filter(function (x) { return x.id === clave; })[0];
+      if (tj) {
+        var b = $('#edu-detalle .acciones [data-ir]');
+        if (b) { b.dataset.ir = tj.ir; b.textContent = tj.boton; }
+      }
+    };
+    var cont = $('#edu-tarjetas-3');
+    if (cont) {
+      cont.innerHTML = '';
+      Corte3.TARJETAS.forEach(function (t) {
+        var b = el('button', { 'class': 'tarjeta-rapida c3' },
+          '<h3>' + t.titulo + '</h3><span class="formula">' + t.formula + '</span><p>' + t.texto + '</p>' +
+          '<span class="ver-mas">Ver la explicación completa →</span>');
+        b.addEventListener('click', function () { Edu.abrir(t.id); });
+        cont.appendChild(b);
+      });
+    }
+    Grad.iniciar(); Perp.iniciar(); Amort.iniciar();
+    // Interacciones del tercer corte, arriba de las de los cortes anteriores
+    var ia = $('#tarjetas-ia'), c3 = window.INTERACCIONES_IA_CORTE3;
+    if (ia && Array.isArray(c3) && c3.length) {
+      var primero = ia.firstChild;
+      var cab = el('div', { 'class': 'grupo-ia' }, '<h3>Tercer corte</h3><p>Gradientes, perpetuidades y sistemas de amortización. ' +
+        'Cada interacción indica qué parte visible de FinanClic salió de ella.</p>');
+      ia.insertBefore(cab, primero);
+      c3.forEach(function (x, k) { ia.insertBefore(IA.tarjeta(x, k + 1, true), primero); });
+      if (primero && primero.classList.contains('grupo-ia')) primero.style.marginTop = '36px';
+    }
+  }
+};
+
+/* ==================================================================
    ARRANQUE
    Tolera que el script se evalúe antes o después de DOMContentLoaded,
    y no se ejecuta dos veces.
@@ -6488,6 +8800,7 @@ function arrancar() {
   if (arrancado) return;
   arrancado = true;
   Nav.iniciar(); Edu.iniciar(); Sim.iniciar(); Calc.iniciar(); Anu.iniciar(); Inter.iniciar(); IA.iniciar();
+  Corte3.iniciar();
 }
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', arrancar);
